@@ -1,0 +1,13 @@
+node_modules/
+.vercel/
+build/
+public/index.html
+public/*.mp4
+public/*.auis
+public/*.svg
+public/*.html.map
+*.log
+.env*
+
+public/board.html
+public/demo.js
