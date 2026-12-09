@@ -23,7 +23,8 @@ codex.interface=ui
 codex.mcpServers='./.mcp.json'
 meta.review={commerce:false,prompts:positive.map(p=>p.prompt),test_cases:{positive,negative},demo_recording_url:base+'/walkthrough.mp4'}
 meta.publication={countries:[],release_notes:notes,translations:{'pt-BR':{subtitle:'Mapeie jornadas e revise telas',description:'Compare jornadas no Golden Eye, confira quais estados faltam no State Map e prepare um rascunho com os comentários selecionados no Review Bridge. Use o exemplo ou um mapa sem dados privados. As ferramentas remotas são de leitura. No Codex, 31 fluxos locais também ajudam a criar páginas, documentar sistemas de design e implementar alterações autorizadas. Os comentários ao vivo dependem de um projeto Auis em execução. As telas interativas dependem do suporte do aplicativo.'}}}
-const server={url:base+'/mcp',extensions:{'com.openai':{auth:{type:'none'}}}}
+// Codex 0.170 rejects portal-only extensions. check.py adds them to the directory ZIP.
+const server={url:base+'/mcp'}
 save('mcp.json',{$schema:'https://agent-plugins.org/schemas/1.0.0/mcp.schema.json',mcpServers:{auis:{type:'streamable-http',...server}}})
 save('.mcp.json',{mcpServers:{auis:server}})
 save('plugin.json',plugin);save('.codex-plugin/plugin.json',codex)

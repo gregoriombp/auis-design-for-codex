@@ -1,14 +1,7 @@
 {
   "mcpServers": {
     "auis": {
-      "url": "https://auis-design-mcp.vercel.app/mcp",
-      "extensions": {
-        "com.openai": {
-          "auth": {
-            "type": "none"
-          }
-        }
-      }
+      "url": "https://auis-design-mcp.vercel.app/mcp"
     }
   }
 }

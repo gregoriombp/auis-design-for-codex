@@ -45,7 +45,7 @@ def validate():
     client = obj(PLUGIN / ".mcp.json")["mcpServers"]["auis"]
     check(remote == dict(client, type="streamable-http"), "MCP config parity")
     check(client["url"] == "https://auis-design-mcp.vercel.app/mcp", "MCP URL")
-    check(client["extensions"]["com.openai"]["auth"] == {"type":"none"}, "MCP auth")
+    check(set(client) == {"url"}, "Unsupported CLI transport field")
     review = meta["review"]
     cases = review["test_cases"]
     check(len(cases["positive"]) == 5 and len(cases["negative"]) == 3, "Review cases")
@@ -102,6 +102,9 @@ def package(version, directory=False):
         dest = ROOT / "dist" / f"auis-design-{version}-directory.zip"
         files.pop(".codex-plugin/plugin.json")
         files.pop(".mcp.json")
+        transport = json.loads(files["mcp.json"])
+        transport["mcpServers"]["auis"]["extensions"] = {"com.openai": {"auth": {"type": "none"}}}
+        files["mcp.json"] = (json.dumps(transport, ensure_ascii=False, indent=2) + "\n").encode()
         data = json.loads(files["plugin.json"])
         data["name"] = "auis-design-canvas"
         files["plugin.json"] = (json.dumps(data, ensure_ascii=False, indent=2) + "\n").encode()
