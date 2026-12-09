@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "auis-design",
-  "version": "1.0.0",
-  "description": "Build and review product interfaces with Auis Design, document design systems and map user journeys.",
+  "version": "1.1.0",
+  "description": "Compare UX journeys, find missing screen states and prepare a handoff for selected review comments.",
   "author": {
     "name": "Gregório Pinheiro",
     "url": "https://github.com/gregoriombp"
@@ -23,22 +23,22 @@
     "com.openai": {
       "interface": {
         "displayName": "Auis Design",
-        "shortDescription": "Build and review product UI",
-        "longDescription": "Turn a design reference into tokens, reusable components and working pages. Review a screen for accessibility, hierarchy and copy, or map several journeys on one interactive board. In an Auis project, Codex can turn selected comments and Live Edit changes into code for human review. The plugin includes 31 skills and an offline flow viewer. Project changes require access to the relevant files. Live queues need the running Auis app, and Figma workflows need access to the design.",
+        "shortDescription": "Map journeys and review UI",
+        "longDescription": "Compare paths through a product in Golden Eye. Select a shared screen, check its required states in State Map and turn selected open pins into a draft in Review Bridge. Start with the example workspace or supply a sanitised map. The remote tools are read-only and do not fetch project files. In Codex, 31 local workflows can also build pages, document design systems and implement authorised changes. Local project access is required for code changes. Live comments need a running Auis project. Interactive views depend on host support.",
         "developerName": "Gregório Pinheiro",
         "category": "Developer Tools",
         "capabilities": [
           "Read",
           "Write"
         ],
-        "websiteURL": "https://www.auis.design/",
-        "supportURL": "https://github.com/gregoriombp/AuisDesign/issues",
-        "privacyPolicyURL": "https://www.auis.design/privacy",
-        "termsOfServiceURL": "https://www.auis.design/terms",
+        "websiteURL": "https://auis-design-mcp.vercel.app/",
+        "supportURL": "https://auis-design-mcp.vercel.app/support",
+        "privacyPolicyURL": "https://auis-design-mcp.vercel.app/privacy",
+        "termsOfServiceURL": "https://auis-design-mcp.vercel.app/terms",
         "defaultPrompt": [
-          "Review this screen for accessibility and unclear actions. Keep the findings in chat.",
-          "Map guest and member checkout on one interactive board and highlight where they meet.",
-          "Build a settings page with this project’s existing components and tokens."
+          "Open the sample workspace in Golden Eye and show the three journeys together.",
+          "Check the sample workspace against its declared requirements and open State Map.",
+          "Open Review Bridge for the sample workspace and prepare a draft for R-01 only. Do not post anything."
         ],
         "composerIcon": "./assets/mark.svg",
         "logo": "./assets/mark.svg",
@@ -48,21 +48,69 @@
       "review": {
         "commerce": false,
         "prompts": [
-          "Review this screen for accessibility and unclear actions. Keep the findings in chat.",
-          "Map guest and member checkout on one interactive board and highlight where they meet.",
-          "Build a settings page with this project’s existing components and tokens.",
-          "Check whether Review Mode can be added to this Next.js project. Do not install anything.",
-          "Show today’s open pins for the billing page without replying or changing status.",
-          "Revise these Portuguese error messages and preserve the product terminology and interpolation keys."
-        ]
+          "Open the sample workspace in Golden Eye and show the three journeys together.",
+          "Which screens do all three journeys in the Auis workspace example share?",
+          "Check the sample workspace against its declared requirements and open State Map.",
+          "In the Auis example, check only the editor against its required states. Which state is missing?",
+          "Open Review Bridge for the sample workspace and prepare a draft for R-01 only. Do not post anything."
+        ],
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Compare three paths in Golden Eye",
+              "prompt": "Open the sample workspace in Golden Eye and show the three journeys together.",
+              "tools_triggered": "render_ux_map",
+              "expected_behavior": "Open the example graph with seven screens and three journeys. The editor is shared across all three."
+            },
+            {
+              "description": "Find shared screens",
+              "prompt": "Which screens do all three journeys in the Auis workspace example share?",
+              "tools_triggered": "analyse_ux_flow",
+              "expected_behavior": "Return home, editor, review and live. No screen is outside all paths and no journey revisits a screen."
+            },
+            {
+              "description": "Inspect coverage in State Map",
+              "prompt": "Check the sample workspace against its declared requirements and open State Map.",
+              "tools_triggered": "analyse_state_coverage, render_ux_map",
+              "expected_behavior": "Report 8 of 11 required states present. Identify Name taken, Error and Retrying as missing. Leave four screens unassessed."
+            },
+            {
+              "description": "Isolate a screen",
+              "prompt": "In the Auis example, check only the editor against its required states. Which state is missing?",
+              "tools_triggered": "analyse_state_coverage",
+              "expected_behavior": "Return 3 of 4 for editor. Only Retrying is missing."
+            },
+            {
+              "description": "Draft a handoff in Review Bridge",
+              "prompt": "Open Review Bridge for the sample workspace and prepare a draft for R-01 only. Do not post anything.",
+              "tools_triggered": "render_ux_map, prepare_review",
+              "expected_behavior": "Show R-01 for Save failed on editor. The draft excludes R-02 and R-03. No comment is sent and no status changes."
+            }
+          ],
+          "negative": [
+            {
+              "description": "No project map was provided. Ask for a sanitised map or permission to use the demo. Do not substitute sample data.",
+              "prompt": "Find shared screens in my current project. I have not attached its map and I do not want the demo."
+            },
+            {
+              "description": "The screen is absent. Report the missing ID and ask for a valid screen. Never invent coverage.",
+              "prompt": "Check state coverage for screen checkout in the sample Auis workspace."
+            },
+            {
+              "description": "R-03 is already in review. Decline to prepare another handoff, leave the status untouched and suggest selecting an open pin.",
+              "prompt": "Prepare a second handoff for R-03 in the Auis workspace example."
+            }
+          ]
+        },
+        "demo_recording_url": "https://auis-design-mcp.vercel.app/walkthrough.mp4"
       },
       "publication": {
         "countries": [],
-        "release_notes": "First release with 31 Codex skills for Auis projects, an offline UX Flow viewer and local validation tools.",
+        "release_notes": "Auis Design 1.1.0 adds an interactive MCP canvas alongside 31 local workflows. Golden Eye compares journeys and highlights shared screens. State Map distinguishes missing requirements from unassessed screens. Review Bridge prepares a draft for selected open pins. This release also adds .auis files and a read-only local bridge importer. No login or purchases are required.",
         "translations": {
           "pt-BR": {
-            "subtitle": "Crie e revise interfaces",
-            "description": "Transforme referências visuais em tokens, componentes e páginas. Revise a acessibilidade, a hierarquia e os textos de uma tela ou compare jornadas em um mapa interativo. Em projetos Auis, o Codex pode aplicar comentários e edições selecionadas no código e encaminhar as mudanças para revisão humana. Inclui 31 skills e um visualizador de fluxos offline. Alterações de código precisam de acesso aos arquivos. As filas de revisão dependem do Auis em execução e os fluxos de Figma exigem acesso ao design."
+            "subtitle": "Mapeie jornadas e revise telas",
+            "description": "Compare jornadas no Golden Eye, confira quais estados faltam no State Map e prepare um rascunho com os comentários selecionados no Review Bridge. Use o exemplo ou um mapa sem dados privados. As ferramentas remotas são de leitura. No Codex, 31 fluxos locais também ajudam a criar páginas, documentar sistemas de design e implementar alterações autorizadas. Os comentários ao vivo dependem de um projeto Auis em execução. As telas interativas dependem do suporte do aplicativo."
           }
         }
       }

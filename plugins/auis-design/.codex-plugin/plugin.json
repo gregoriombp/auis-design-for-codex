@@ -1,7 +1,7 @@
 {
   "name": "auis-design",
-  "version": "1.0.0",
-  "description": "Build and review product interfaces with Auis Design, document design systems and map user journeys.",
+  "version": "1.1.0",
+  "description": "Compare UX journeys, find missing screen states and prepare a handoff for selected review comments.",
   "author": {
     "name": "Gregório Pinheiro",
     "url": "https://github.com/gregoriombp"
@@ -21,26 +21,27 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "Auis Design",
-    "shortDescription": "Build and review product UI",
-    "longDescription": "Turn a design reference into tokens, reusable components and working pages. Review a screen for accessibility, hierarchy and copy, or map several journeys on one interactive board. In an Auis project, Codex can turn selected comments and Live Edit changes into code for human review. The plugin includes 31 skills and an offline flow viewer. Project changes require access to the relevant files. Live queues need the running Auis app, and Figma workflows need access to the design.",
+    "shortDescription": "Map journeys and review UI",
+    "longDescription": "Compare paths through a product in Golden Eye. Select a shared screen, check its required states in State Map and turn selected open pins into a draft in Review Bridge. Start with the example workspace or supply a sanitised map. The remote tools are read-only and do not fetch project files. In Codex, 31 local workflows can also build pages, document design systems and implement authorised changes. Local project access is required for code changes. Live comments need a running Auis project. Interactive views depend on host support.",
     "developerName": "Gregório Pinheiro",
     "category": "Developer Tools",
     "capabilities": [
       "Read",
       "Write"
     ],
-    "websiteURL": "https://www.auis.design/",
-    "supportURL": "https://github.com/gregoriombp/AuisDesign/issues",
-    "privacyPolicyURL": "https://www.auis.design/privacy",
-    "termsOfServiceURL": "https://www.auis.design/terms",
+    "websiteURL": "https://auis-design-mcp.vercel.app/",
+    "supportURL": "https://auis-design-mcp.vercel.app/support",
+    "privacyPolicyURL": "https://auis-design-mcp.vercel.app/privacy",
+    "termsOfServiceURL": "https://auis-design-mcp.vercel.app/terms",
     "defaultPrompt": [
-      "Review this screen for accessibility and unclear actions. Keep the findings in chat.",
-      "Map guest and member checkout on one interactive board and highlight where they meet.",
-      "Build a settings page with this project’s existing components and tokens."
+      "Open the sample workspace in Golden Eye and show the three journeys together.",
+      "Check the sample workspace against its declared requirements and open State Map.",
+      "Open Review Bridge for the sample workspace and prepare a draft for R-01 only. Do not post anything."
     ],
     "composerIcon": "./assets/mark.svg",
     "logo": "./assets/mark.svg",
     "composerIconDark": "./assets/mark-dark.svg",
     "logoDark": "./assets/mark-dark.svg"
-  }
+  },
+  "mcpServers": "./.mcp.json"
 }

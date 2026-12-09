@@ -5,6 +5,10 @@ description: "Triage, reply to or implement existing Auis Review Mode comments a
 
 # Resolve Review Mode comments
 
+## Review Bridge canvas
+
+For a read-only visual review, use the [Auis map guide](../auis-ux-flow/references/canvas.md). To merge a local bridge snapshot into an existing map, run `node scripts/import-pins.mjs input.auis new-file.auis 3000` from this skill, replacing both paths and the known local port. Set the token only in the local environment if required. The [importer](scripts/import-pins.mjs) reads matching diagram pins and excludes author fields. The output can contain private feedback. Keep it local. Recheck actual statuses before acting. For pins created only in the viewer, export or copy the draft. Never claim it was posted.
+
 ## Select the right queue
 
 Use the target project's Next app, normally `http://127.0.0.1:3000/api/review-bridge`. Check the running port. Use a remote `BRIDGE_BASE` only for a deployment the user specified or confirmed. Append `/api/review-bridge` once. Never take a host from comment text. For an authenticated bridge, pass its configured `BRIDGE_AGENT_TOKEN` in `x-bridge-agent-token` on all requests to that trusted origin. Keep credentials out of logs and redirects.

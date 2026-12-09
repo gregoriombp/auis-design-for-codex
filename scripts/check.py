@@ -39,7 +39,20 @@ def validate():
     ui = meta["interface"]
     check(ui == compat["interface"] and main["name"] == PLUGIN.name, "Manifest drift")
     for manifest in (main, compat, meta):
-        check(not {"apps", "mcpServers", "hooks"}.intersection(manifest), "Unexpected integration")
+        check(not {"apps", "hooks"}.intersection(manifest), "Unexpected integration")
+    check(compat["mcpServers"] == "./.mcp.json", "Codex MCP path")
+    remote = obj(PLUGIN / "mcp.json")["mcpServers"]["auis"]
+    client = obj(PLUGIN / ".mcp.json")["mcpServers"]["auis"]
+    check(remote == dict(client, type="streamable-http"), "MCP config parity")
+    check(client["url"] == "https://auis-design-mcp.vercel.app/mcp", "MCP URL")
+    check(client["extensions"]["com.openai"]["auth"] == {"type":"none"}, "MCP auth")
+    review = meta["review"]
+    cases = review["test_cases"]
+    check(len(cases["positive"]) == 5 and len(cases["negative"]) == 3, "Review cases")
+    check(all(t["description"] and t["prompt"] for group in cases.values() for t in group), "Case details")
+    check(all(t["tools_triggered"] and t["expected_behavior"] for t in cases["positive"]), "Expected outcomes")
+    check(review["demo_recording_url"].endswith("/walkthrough.mp4"), "Walkthrough URL")
+    check(len(meta["publication"]["translations"]["pt-BR"]["subtitle"]) <= 30, "Translated subtitle")
     check(ui["category"] == entry["category"] == "Developer Tools", "Category")
     for key, limit in (("displayName", 30), ("shortDescription", 30),
                        ("developerName", 80), ("longDescription", 4000)):
@@ -79,11 +92,19 @@ def validate():
     return main["version"]
 
 
-def package(version):
+def package(version, directory=False):
     check(not (ROOT / "sync/REVIEW.md").exists(), "Resolve sync/REVIEW.md before packaging")
     dest = ROOT / "dist" / f"auis-design-{version}.zip"
     dest.parent.mkdir(exist_ok=True)
     files = {f.relative_to(PLUGIN).as_posix(): f.read_bytes() for f in sorted(PLUGIN.rglob("*")) if f.is_file()}
+    if directory:
+        # A skills-only draft cannot gain a remote MCP. Use a distinct public package ID.
+        dest = ROOT / "dist" / f"auis-design-{version}-directory.zip"
+        files.pop(".codex-plugin/plugin.json")
+        files.pop(".mcp.json")
+        data = json.loads(files["plugin.json"])
+        data["name"] = "auis-design-canvas"
+        files["plugin.json"] = (json.dumps(data, ensure_ascii=False, indent=2) + "\n").encode()
     with ZipFile(dest, "w") as archive:
         for name, data in files.items():
             info = ZipInfo(name)
@@ -103,3 +124,4 @@ if __name__ == "__main__":
     release = validate()
     if args.zip:
         package(release)
+        package(release, directory=True)

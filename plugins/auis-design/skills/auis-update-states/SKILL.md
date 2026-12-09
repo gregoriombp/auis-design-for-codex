@@ -1,9 +1,13 @@
 ---
 name: auis-update-states
-description: "Register, repair or remove Auis State Mode screens, URL axes, preview paths and replayable interactions when a route changes or a scenario is missing from /auis/states."
+description: "Inspect State Map coverage or register, repair or remove Auis State Mode screens, URL axes, preview paths and replayable interactions when a route changes or a scenario is missing from /auis/states."
 ---
 
 # Auis State Mode
+
+## State Map
+
+When asked for a visual State Map or a coverage check, read the [canvas guide](../auis-ux-flow/references/canvas.md). Derive observed labels from verified variants. Compare them only against explicit requirements and report unassessed screens separately. Do not modify the registry for a coverage-only request.
 
 Treat the URL as the source of truth. Compare the route, its actual scenario unions and parsers with `SCREEN_STATES` in `lib/auis-states/registry.ts`. Read the local types, the State Mode section of `AUIS.md` and, if present, `app/auis/states/example/`. Diagnose only when the user asks why a scenario is missing. If the project lacks State Mode, identify that prerequisite before proposing a registry.
 

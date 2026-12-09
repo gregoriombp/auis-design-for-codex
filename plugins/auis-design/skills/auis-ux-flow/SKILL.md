@@ -1,9 +1,13 @@
 ---
 name: auis-ux-flow
-description: "Map several product journeys on one interactive, offline Auis UX Flow board, update ux-flows/*.flow.js, or apply notes copied from its viewer. Use for shared screens, decision gates and Golden Eye comparisons in any stack. Explicit FigJam or existing Auis hub requests use separate workflows."
+description: "Map several product journeys on one interactive Auis UX Flow board in the host canvas or offline, update ux-flows/*.flow.js, or apply notes copied from its viewer. Use for shared screens, decision gates and Golden Eye comparisons in any stack. Explicit FigJam or existing Auis hub requests use separate workflows."
 ---
 
 # Auis UX Flow
+
+## Interactive canvas
+
+For an interactive Golden Eye, State Map, Review Bridge or .auis file request, follow the [canvas format and tool selection guide](references/canvas.md). Prefer the local file viewer for private project data. For a standalone offline flow use the workflow below.
 
 Use this directory's [viewer](assets/viewer.html), [format](references/flow-format.md), [layout guide](references/layout.md) and [validator](scripts/validate.mjs). They travel with the plugin. No Auis project, framework or package installation is required.
 
