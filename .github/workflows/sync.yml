@@ -1,7 +1,8 @@
 name: Sync Auis skills
 on:
   schedule:
-    - cron: '23 */6 * * *'
+    # Two UTC slots a day. Only every third slot runs the upstream sync.
+    - cron: '23 1,13 * * *'
   workflow_dispatch:
   push:
     branches: [main]
@@ -17,7 +18,32 @@ permissions:
   contents: read
 
 jobs:
+  cadence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions: {}
+    outputs:
+      due: ${{ steps.slot.outputs.due }}
+    steps:
+      - id: slot
+        name: Check the 36-hour interval
+        shell: bash
+        run: |
+          # Anchor to the first sync window. Epoch seconds keep the cycle
+          # continuous across months, leap years and runner queue delays.
+          anchor=$(date -u -d '2026-12-09 13:23:00' +%s)
+          now=$(date -u +%s)
+          slot=$(( (now - anchor) / 43200 ))
+          if [[ "$GITHUB_EVENT_NAME" != schedule ]] || (( slot % 3 == 0 )); then
+            echo 'due=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'due=false' >> "$GITHUB_OUTPUT"
+            echo 'Between 36-hour sync windows. No upstream check due.' >> "$GITHUB_STEP_SUMMARY"
+          fi
+
   validate:
+    needs: cadence
+    if: needs.cadence.outputs.due == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

@@ -59,7 +59,7 @@ To start a new full Auis app with Node.js 20 or later, run `npx @auis/cli@latest
 
 ## Keeping the plugin in sync
 
-[Sync Auis skills](https://github.com/gregoriombp/auis-design-for-codex/actions/workflows/sync.yml) checks the public `main` branches of Auis Design and Auis UX Flow every six hours. You can also select **Run workflow** on GitHub. The [source revisions](sync/sources.json) record the last reviewed baseline. The original repositories stay untouched.
+[Sync Auis skills](https://github.com/gregoriombp/auis-design-for-codex/actions/workflows/sync.yml) checks the public `main` branches of Auis Design and Auis UX Flow every 36 hours. A lightweight check runs at 01:23 and 13:23 UTC. Only every third scheduled slot compares the repositories. Pushes affecting the plugin or sync code still run immediately. You can also select **Run workflow** on GitHub. The [source revisions](sync/sources.json) record the last reviewed baseline. The original repositories stay untouched.
 
 The job prefers Codex-specific instructions and merges independent changes against the previous source. A new or removed skill, a conflict, a change to a combined workflow, or a CLI or licence change goes into `sync/REVIEW.md` on the proposed branch. The job never overwrites a conflicting local adaptation or runs upstream scripts. Equivalent changes reuse the same branch. No changes means no commit.
 
