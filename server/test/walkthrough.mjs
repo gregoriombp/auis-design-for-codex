@@ -41,7 +41,7 @@ try{
   const draft=await f.locator('#draft').inputValue()
   assert.match(draft,/R-01/);assert.doesNotMatch(draft,/R-02|R-03/)
   await pause(5000);await f.locator('dialog [data-act=dismiss]').click()
-  await next();await p.locator('#neg').waitFor();await pause(4700)
+  await next();await p.locator('#neg').waitFor();assert.equal(await p.locator('#neg article').count(),3);await shot('negative');await pause(9000)
 }catch(e){
   console.error((await p.locator('aside').innerText()).slice(0,600));await shot('error');throw e
 }finally{

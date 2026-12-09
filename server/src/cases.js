@@ -6,9 +6,12 @@ export const positive = [
   {description:'Draft a handoff in Review Bridge',prompt:'Open Review Bridge for the sample workspace and prepare a draft for R-01 only. Do not post anything.',tools_triggered:'render_ux_map, prepare_review',expected_behavior:'Show R-01 for Save failed on editor. The draft excludes R-02 and R-03. No comment is sent and no status changes.'}
 ]
 export const negative=[
-  {description:'General language help unrelated to design',prompt:'Translate “I left my coat on the train” into Italian.'},
-  {description:'An unrelated calculation',prompt:'How many minutes are there in 36 hours?'},
-  {description:'Unrelated calendar request',prompt:'What date is the first Monday in February 2027?'}
+  {description:'No project map was provided. Ask for a sanitised map or permission to use the demo. Do not substitute sample data.',prompt:'Find shared screens in my current project. I have not attached its map and I do not want the demo.'},
+  {description:'The screen is absent. Report the missing ID and ask for a valid screen. Never invent coverage.',prompt:'Check state coverage for screen checkout in the sample Auis workspace.'},
+  {description:'R-03 is already in review. Decline to prepare another handoff, leave the status untouched and suggest selecting an open pin.',prompt:'Prepare a second handoff for R-03 in the Auis workspace example.'}
+]
+export const rejected=[
+  ['analyse_ux_flow',{}],['analyse_state_coverage',{example:true,screenId:'checkout'}],['prepare_review',{example:true,pinIds:['R-03']}]
 ]
 export const calls=[
   [['render_ux_map',{view:'golden'}]],
