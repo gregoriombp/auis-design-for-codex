@@ -1,0 +1,4 @@
+interface:
+  display_name: "Motion design"
+  short_description: "Add purposeful transitions and reduced motion"
+  default_prompt: "Use $auis-motion to animate this panel opening and respect reduced motion."

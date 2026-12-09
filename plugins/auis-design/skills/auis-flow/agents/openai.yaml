@@ -1,0 +1,4 @@
+interface:
+  display_name: "FigJam flow"
+  short_description: "Map product routes and decisions in FigJam"
+  default_prompt: "Use $auis-flow to prepare a FigJam map of the onboarding journey."

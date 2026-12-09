@@ -1,0 +1,4 @@
+interface:
+  display_name: "Figma flow import"
+  short_description: "Bring Figma screens into Auis Projects"
+  default_prompt: "Use $auis-import-figma-flow to import the selected Figma section as ordered screen previews."

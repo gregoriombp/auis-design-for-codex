@@ -1,0 +1,4 @@
+interface:
+  display_name: "Simplify a screen"
+  short_description: "Remove clutter while preserving user actions"
+  default_prompt: "Use $auis-simplify to simplify this toolbar without losing any action."

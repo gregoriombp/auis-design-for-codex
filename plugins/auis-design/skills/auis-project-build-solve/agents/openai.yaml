@@ -1,0 +1,4 @@
+interface:
+  display_name: "Projects workbench"
+  short_description: "Handle queued page builds and restyles"
+  default_prompt: "Use $auis-project-build-solve to plan the selected workbench requests before changing any files."

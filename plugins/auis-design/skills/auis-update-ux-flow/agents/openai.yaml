@@ -1,0 +1,4 @@
+interface:
+  display_name: "Hub journey updates"
+  short_description: "Maintain an existing Auis flow hub page"
+  default_prompt: "Use $auis-update-ux-flow to bring the existing checkout hub page up to date."

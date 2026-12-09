@@ -1,0 +1,4 @@
+interface:
+  display_name: "Review Mode inbox"
+  short_description: "Triage review pins and verify requested fixes"
+  default_prompt: "Use $auis-review-bridge-solve to list today’s open pins without changing their status."

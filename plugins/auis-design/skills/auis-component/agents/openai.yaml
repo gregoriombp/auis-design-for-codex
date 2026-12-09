@@ -1,0 +1,4 @@
+interface:
+  display_name: "Component builder"
+  short_description: "Build or extend a documented Auis component"
+  default_prompt: "Use $auis-component to add a searchable combobox and a keyboard-accessible showcase."

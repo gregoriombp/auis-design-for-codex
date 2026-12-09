@@ -1,0 +1,4 @@
+interface:
+  display_name: "Auis CLI"
+  short_description: "Check compatibility or install Auis"
+  default_prompt: "Use $auis-cli to check this app for Review Mode compatibility without installing anything."

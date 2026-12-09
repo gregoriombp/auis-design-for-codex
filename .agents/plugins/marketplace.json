@@ -1,0 +1,20 @@
+{
+  "name": "auis",
+  "interface": {
+    "displayName": "Auis Design"
+  },
+  "plugins": [
+    {
+      "name": "auis-design",
+      "source": {
+        "source": "local",
+        "path": "./plugins/auis-design"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

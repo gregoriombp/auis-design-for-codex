@@ -1,0 +1,4 @@
+interface:
+  display_name: "Design system audit"
+  short_description: "Find inconsistent or undocumented components"
+  default_prompt: "Use $auis-audit to report components missing from the styleguide."

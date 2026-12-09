@@ -1,0 +1,4 @@
+interface:
+  display_name: "Design critique"
+  short_description: "Assess usability, hierarchy and accessibility"
+  default_prompt: "Use $auis-critique to review this route and keep the findings in chat."

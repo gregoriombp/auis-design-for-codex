@@ -1,2 +1,66 @@
-# auis-design-for-codex
-Auis Design for Codex. Build interfaces with your design system, map user journeys and turn review comments into tested changes.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./plugins/auis-design/assets/mark-dark.svg">
+  <img alt="Auis Design" width="60" height="60" src="./plugins/auis-design/assets/mark.svg">
+</picture>
+
+# Auis Design for Codex
+
+Build a page with the components your team already uses, compare the paths people take through it, and turn selected review comments into changes you can check in the running product.
+
+[Explore Auis](https://www.auis.design/) · [Try the flow viewer](https://gregoriombp.github.io/auis-ux-flow/#/workspace?tour=1) · [Browse all 31 skills](./plugins/auis-design/skills) · [Report a problem](https://github.com/gregoriombp/auis-design-for-codex/issues)
+
+## Install in Codex
+
+Use a recent Codex CLI with `codex plugin` support. Run these commands from your terminal.
+
+```sh
+codex plugin marketplace add gregoriombp/auis-design-for-codex
+codex plugin add auis-design@auis
+codex plugin list -m auis
+```
+
+Start a new session in your project. Ask in your own words or call a skill by name. If a project already has a skill with the same name, select the one under **Auis Design** in the skill picker.
+
+## Try it
+
+**Inspect an existing app**
+
+> Use $auis-cli to check whether this project can run Review Mode. Show the proposed changes without installing anything.
+
+**Map a journey in any codebase**
+
+> Use $auis-ux-flow to compare guest and member checkout. Highlight shared screens and flag missing recovery paths.
+
+**Review an Auis page**
+
+> Use $auis-critique to review the billing page on mobile. Keep findings in chat and show the evidence for each one.
+
+**Complete a review**
+
+> Use $auis-review-bridge-solve to list today's open pins on the billing page. Propose a single plan before editing anything.
+
+## What you get
+
+| Task | Skills |
+| --- | --- |
+| Start a project | `auis-cli`, `auis-setup`, `auis-brand`, `auis-voice` |
+| Maintain the design system | `auis-foundation`, `auis-foundation-update`, `auis-foundation-health`, `auis-audit` |
+| Build screens | `auis-component`, `auis-page`, `auis-handoff`, `auis-update-states` |
+| Review and refine | `auis-critique`, `auis-affordance-audit`, `auis-ux-writing`, `auis-deslop`, `auis-simplify`, `auis-spotlight`, `auis-motion`, `ux-page-rework`, `prose-sweep` |
+| Map journeys | `auis-ux-flow` for offline boards, `auis-flow` for FigJam, `auis-import-figma-flow` for Auis Projects |
+| Process feedback | `auis-review-bridge-solve`, `auis-edit-bridge-solve`, `auis-flow-bridge-solve`, `auis-project-build-solve` |
+| Maintain existing React Flow hubs | `auis-create-ux-flow`, `auis-create-ux-flow-golden-eye`, `auis-update-ux-flow` |
+
+## Project requirements
+
+Installing the plugin adds skills and their supporting files. It leaves your application and dependencies alone. The offline viewer ships with the plugin. Run its validator with Node.js on reviewed flow data. Figma and FigJam work needs separate access. Queue actions need a running Auis project. Reviewers approve completed work in the inbox.
+
+To start a new full Auis app with Node.js 20 or later, run `npx @auis/cli@latest my-product`. For existing projects, begin with `npx @auis/cli@latest doctor . --json`. See the [Auis CLI reference](https://www.auis.design/docs#cli-reference) for supported modules. The plugin has no MCP server or automatic hooks.
+
+## Source and verification
+
+This edition adapts [Auis Design at fa8e3f8](https://github.com/gregoriombp/AuisDesign/tree/fa8e3f8b9131d9956828fa6778797fb46c5c41d2/skills) and [Auis UX Flow at 6de6d30](https://github.com/gregoriombp/auis-ux-flow/tree/6de6d30af132a07974eb2b60814d0623767e3243). Four inactive setup entries are omitted. Overlapping foundation, audit, page and component instructions are consolidated. Figma library mapping and shadcn guidance live in the handoff and component workflows. Live Edit has been adapted for Codex. The standalone journey mapper and CLI workflow are included.
+
+Run `python3 scripts/check.py` with PyYAML installed to check the catalogue, manifests, icons, prompts and local links. Add `--zip` to produce a portable upload archive. For a local install, substitute the absolute path to this checkout for the GitHub name in the first command.
+
+[MIT licence](./LICENSE) · [Viewer dependencies](./plugins/auis-design/skills/auis-ux-flow/assets/THIRD_PARTY_NOTICES.txt) · [Privacy](https://www.auis.design/privacy) · [Terms](https://www.auis.design/terms)

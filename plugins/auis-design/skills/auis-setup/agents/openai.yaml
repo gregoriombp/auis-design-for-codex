@@ -1,0 +1,4 @@
+interface:
+  display_name: "Product setup"
+  short_description: "Set up brand, tokens and voice in Auis"
+  default_prompt: "Use $auis-setup to check what is still missing after the welcome form."

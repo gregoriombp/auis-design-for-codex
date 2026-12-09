@@ -1,0 +1,4 @@
+interface:
+  display_name: "Design handoff"
+  short_description: "Map a design export to existing UI components"
+  default_prompt: "Use $auis-handoff to map this export to our library before writing code."

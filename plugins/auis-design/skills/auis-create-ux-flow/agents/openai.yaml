@@ -1,0 +1,4 @@
+interface:
+  display_name: "Hub journey"
+  short_description: "Add one journey to an existing Auis flow hub"
+  default_prompt: "Use $auis-create-ux-flow to add password recovery to our existing React Flow hub."

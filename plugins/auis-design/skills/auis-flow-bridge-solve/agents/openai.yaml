@@ -1,0 +1,4 @@
+interface:
+  display_name: "Flow suggestions"
+  short_description: "Review proposed changes to hub journeys"
+  default_prompt: "Use $auis-flow-bridge-solve to summarise the open flow suggestions without changing them."

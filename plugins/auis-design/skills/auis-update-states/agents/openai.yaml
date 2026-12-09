@@ -1,0 +1,4 @@
+interface:
+  display_name: "State Mode"
+  short_description: "Register screens, variants and preview states"
+  default_prompt: "Use $auis-update-states to add empty and failed states to this screen’s preview."

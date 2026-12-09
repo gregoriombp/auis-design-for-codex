@@ -1,0 +1,4 @@
+interface:
+  display_name: "Token updates"
+  short_description: "Extend an existing design token scale"
+  default_prompt: "Use $auis-foundation-update to fill the missing steps in our neutral scale."

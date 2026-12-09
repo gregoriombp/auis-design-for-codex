@@ -1,0 +1,4 @@
+interface:
+  display_name: "Source comments"
+  short_description: "Find source comments that repeat the code"
+  default_prompt: "Use $prose-sweep to review redundant JSDoc in this folder without making edits."

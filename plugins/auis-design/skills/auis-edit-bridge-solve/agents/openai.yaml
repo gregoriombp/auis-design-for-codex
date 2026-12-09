@@ -1,0 +1,4 @@
+interface:
+  display_name: "Live Edit queue"
+  short_description: "Translate saved overlays into source changes"
+  default_prompt: "Use $auis-edit-bridge-solve to preview the open text edits for this route before applying them."

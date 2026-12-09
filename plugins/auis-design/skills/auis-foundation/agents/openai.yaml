@@ -1,0 +1,4 @@
+interface:
+  display_name: "Design foundation"
+  short_description: "Build a token system from a visual reference"
+  default_prompt: "Use $auis-foundation to derive a design system from this product reference."

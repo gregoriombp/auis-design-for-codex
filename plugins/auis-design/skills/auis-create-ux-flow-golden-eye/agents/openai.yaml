@@ -1,0 +1,4 @@
+interface:
+  display_name: "Hub Golden Eye"
+  short_description: "Combine journeys in an existing Auis flow hub"
+  default_prompt: "Use $auis-create-ux-flow-golden-eye to combine the sign-in paths in our existing Auis hub."

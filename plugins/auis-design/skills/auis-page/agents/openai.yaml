@@ -1,0 +1,4 @@
+interface:
+  display_name: "Page builder"
+  short_description: "Compose a page with the existing design system"
+  default_prompt: "Use $auis-page to build an account settings page with our existing components."

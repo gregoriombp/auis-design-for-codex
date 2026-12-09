@@ -1,0 +1,4 @@
+interface:
+  display_name: "Visual clean-up"
+  short_description: "Remove generic styling and repetitive copy"
+  default_prompt: "Use $auis-deslop to find repeated decorations on this page and suggest cuts."

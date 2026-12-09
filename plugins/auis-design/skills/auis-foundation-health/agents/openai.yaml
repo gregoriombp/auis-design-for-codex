@@ -1,0 +1,4 @@
+interface:
+  display_name: "Token health"
+  short_description: "Check token coverage, aliases and contrast"
+  default_prompt: "Use $auis-foundation-health to audit our light and dark themes without editing files."

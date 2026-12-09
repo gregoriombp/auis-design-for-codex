@@ -1,0 +1,4 @@
+interface:
+  display_name: "Page alternatives"
+  short_description: "Compare refinement with a structural redesign"
+  default_prompt: "Use $ux-page-rework to compare two approaches to this billing page."

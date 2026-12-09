@@ -1,0 +1,4 @@
+interface:
+  display_name: "UX writing"
+  short_description: "Review the wording of controls and UI states"
+  default_prompt: "Use $auis-ux-writing to suggest clearer error messages for this screen."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Affordance audit"
+  short_description: "Find unclear actions and misleading controls"
+  default_prompt: "Use $auis-affordance-audit to check which items look clickable but do nothing."

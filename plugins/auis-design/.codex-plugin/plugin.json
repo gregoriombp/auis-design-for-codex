@@ -1,0 +1,46 @@
+{
+  "name": "auis-design",
+  "version": "1.0.0",
+  "description": "Build and review product interfaces with Auis Design, document design systems and map user journeys.",
+  "author": {
+    "name": "Gregório Pinheiro",
+    "url": "https://github.com/gregoriombp"
+  },
+  "homepage": "https://www.auis.design/",
+  "repository": "https://github.com/gregoriombp/auis-design-for-codex",
+  "license": "MIT",
+  "keywords": [
+    "auis",
+    "design-system",
+    "ux",
+    "accessibility",
+    "ui",
+    "user-flows",
+    "nextjs"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Auis Design",
+    "shortDescription": "Build and review product UI",
+    "longDescription": "Turn a design reference into tokens, reusable components and working pages. Review a screen for accessibility, hierarchy and copy, or map several journeys on one interactive board. In an Auis project, Codex can turn selected comments and Live Edit changes into code for human review. The plugin includes 31 skills and an offline flow viewer. Project changes require access to the relevant files. Live queues need the running Auis app, and Figma workflows need access to the design.",
+    "developerName": "Gregório Pinheiro",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://www.auis.design/",
+    "supportURL": "https://github.com/gregoriombp/AuisDesign/issues",
+    "privacyPolicyURL": "https://www.auis.design/privacy",
+    "termsOfServiceURL": "https://www.auis.design/terms",
+    "defaultPrompt": [
+      "Review this screen for accessibility and unclear actions. Keep the findings in chat.",
+      "Map guest and member checkout on one interactive board and highlight where they meet.",
+      "Build a settings page with this project’s existing components and tokens."
+    ],
+    "composerIcon": "./assets/mark.svg",
+    "logo": "./assets/mark.svg",
+    "composerIconDark": "./assets/mark-dark.svg",
+    "logoDark": "./assets/mark-dark.svg"
+  }
+}

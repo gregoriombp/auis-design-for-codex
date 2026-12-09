@@ -1,0 +1,4 @@
+interface:
+  display_name: "Auis UX Flow"
+  short_description: "Map shared journeys on an interactive board"
+  default_prompt: "Use $auis-ux-flow to map guest and member checkout on one offline board."

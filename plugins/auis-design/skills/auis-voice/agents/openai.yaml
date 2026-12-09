@@ -1,0 +1,4 @@
+interface:
+  display_name: "Product voice"
+  short_description: "Document the product’s language and vocabulary"
+  default_prompt: "Use $auis-voice to derive a voice guide from this app’s forms and errors."

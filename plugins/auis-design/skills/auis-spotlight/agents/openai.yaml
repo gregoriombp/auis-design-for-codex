@@ -1,0 +1,4 @@
+interface:
+  display_name: "Visual hierarchy"
+  short_description: "Draw attention to one section or action"
+  default_prompt: "Use $auis-spotlight to make the next step easier to spot on this screen."
