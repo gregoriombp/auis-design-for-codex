@@ -57,9 +57,19 @@ Installing the plugin adds skills and their supporting files. It leaves your app
 
 To start a new full Auis app with Node.js 20 or later, run `npx @auis/cli@latest my-product`. For existing projects, begin with `npx @auis/cli@latest doctor . --json`. See the [Auis CLI reference](https://www.auis.design/docs#cli-reference) for supported modules. The plugin has no MCP server or automatic hooks.
 
+## Keeping the plugin in sync
+
+[Sync Auis skills](https://github.com/gregoriombp/auis-design-for-codex/actions/workflows/sync.yml) checks the public `main` branches of Auis Design and Auis UX Flow every six hours. You can also select **Run workflow** on GitHub. The [source revisions](sync/sources.json) record the last reviewed baseline. The original repositories stay untouched.
+
+The job prefers Codex-specific instructions and merges independent changes against the previous source. A new or removed skill, a conflict, a change to a combined workflow, or a CLI or licence change goes into `sync/REVIEW.md` on the proposed branch. The job never overwrites a conflicting local adaptation or runs upstream scripts. Equivalent changes reuse the same branch. No changes means no commit.
+
+When the repository allows pull request creation, the job opens a draft. Otherwise, follow the comparison link in the Actions summary. Review the diff, port any remaining changes, update the viewer notices if dependencies changed, and remove `sync/REVIEW.md` once resolved. Check the catalogue and both manifest versions before releasing. The job never approves, merges or publishes a release.
+
+To reproduce a check in a clean checkout, run `python3 scripts/sync.py`. For an offline comparison, pass `--sources /path/to/folder` containing Git checkouts named `AuisDesign` and `auis-ux-flow` with the baseline commits and the desired revisions checked out. Run `python3 scripts/test_sync.py` for the offline tests. The plugin ZIP excludes the workflow, source pins and review files.
+
 ## Source and verification
 
-This edition adapts [Auis Design at fa8e3f8](https://github.com/gregoriombp/AuisDesign/tree/fa8e3f8b9131d9956828fa6778797fb46c5c41d2/skills) and [Auis UX Flow at 6de6d30](https://github.com/gregoriombp/auis-ux-flow/tree/6de6d30af132a07974eb2b60814d0623767e3243). Four inactive setup entries are omitted. Overlapping foundation, audit, page and component instructions are consolidated. Figma library mapping and shadcn guidance live in the handoff and component workflows. Live Edit has been adapted for Codex. The standalone journey mapper and CLI workflow are included.
+Version 1.0.0 adapts [Auis Design at fa8e3f8](https://github.com/gregoriombp/AuisDesign/tree/fa8e3f8b9131d9956828fa6778797fb46c5c41d2/skills) and [Auis UX Flow at 6de6d30](https://github.com/gregoriombp/auis-ux-flow/tree/6de6d30af132a07974eb2b60814d0623767e3243). Four inactive setup entries are omitted. Overlapping foundation, audit, page and component instructions are consolidated. Figma library mapping and shadcn guidance live in the handoff and component workflows. Live Edit has been adapted for Codex. The standalone journey mapper and CLI workflow are included.
 
 Run `python3 scripts/check.py` with PyYAML installed to check the catalogue, manifests, icons, prompts and local links. Add `--zip` to produce a portable upload archive. For a local install, substitute the absolute path to this checkout for the GitHub name in the first command.
 

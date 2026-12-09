@@ -1,0 +1,81 @@
+name: Sync Auis skills
+on:
+  schedule:
+    - cron: '23 */6 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/sync.yml'
+      - 'scripts/**'
+      - 'sync/**'
+      - 'plugins/**'
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Test the synchroniser and verify the plugin ZIP
+        run: |
+          python3 -m pip install --disable-pip-version-check PyYAML==6.0.3
+          python3 -B scripts/test_sync.py -v
+          python3 scripts/check.py --zip
+
+  sync:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency: auis-upstream-sync
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Compare both public upstream repositories and port compatible changes
+        run: |
+          python3 -B scripts/sync.py
+          cat dist/sync-summary.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Prepare a draft for review
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s dist/sync-id || exit 0
+          branch="sync/auis-$(cat dist/sync-id)"
+          existing=$(gh pr list --head "$branch" --base main --state all --limit 1 --json url --jq '.[0].url // empty')
+          if [[ -n "$existing" ]]; then
+            echo "Already proposed in $existing" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          if ! git ls-remote --exit-code --heads origin "refs/heads/$branch" >/dev/null; then
+            git switch -c "$branch"
+            git add -- sync/ plugins/auis-design/skills/
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Sync upstream Auis skills for Codex review'
+            git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin "HEAD:refs/heads/$branch"
+          fi
+          compare="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$branch?expand=1"
+          if ! gh pr create --base main --head "$branch" --draft --title "Sync Auis skills for Codex" --body-file dist/sync-summary.md >dist/pr-url 2>dist/pr-error; then
+            cat dist/pr-error >&2
+            echo "[Review the prepared branch and open the pull request]($compare)" >> "$GITHUB_STEP_SUMMARY"
+            if grep -qi 'not permitted to create or approve pull requests' dist/pr-error; then
+              echo "::notice::Review branch prepared. Open the pull request from the run summary."
+              exit 0
+            fi
+            echo "::error::The branch is ready but no PR was created. See the run summary."
+            exit 1
+          fi
+          cat dist/pr-url >> "$GITHUB_STEP_SUMMARY"

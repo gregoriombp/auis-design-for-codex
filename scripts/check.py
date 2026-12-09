@@ -80,6 +80,7 @@ def validate():
 
 
 def package(version):
+    check(not (ROOT / "sync/REVIEW.md").exists(), "Resolve sync/REVIEW.md before packaging")
     dest = ROOT / "dist" / f"auis-design-{version}.zip"
     dest.parent.mkdir(exist_ok=True)
     files = {f.relative_to(PLUGIN).as_posix(): f.read_bytes() for f in sorted(PLUGIN.rglob("*")) if f.is_file()}
