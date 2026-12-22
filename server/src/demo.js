@@ -1,14 +1,15 @@
 import {Client} from '@modelcontextprotocol/sdk/client/index.js'
 import {StreamableHTTPClientTransport} from '@modelcontextprotocol/sdk/client/streamableHttp.js'
 import {AppBridge,PostMessageTransport} from '@modelcontextprotocol/ext-apps/app-bridge'
+import {version} from './version.js'
 import {positive,negative,calls,rejected} from './cases.js'
 const $=id=>document.getElementById(id)
-const client=new Client({name:'Auis walkthrough',version:'1.1.0'})
+const client=new Client({name:'Auis walkthrough',version})
 const iframe=document.querySelector('iframe')
 let current=0,bridge,html,busy=false,ready=false
 async function mount(args,result){
   if(bridge)await bridge.close()
-  bridge=new AppBridge(null,{name:'Auis walkthrough',version:'1.1.0'},{},{hostContext:{theme:'light',displayMode:'fullscreen',availableDisplayModes:['fullscreen']}})
+  bridge=new AppBridge(null,{name:'Auis walkthrough',version},{},{hostContext:{theme:'light',displayMode:'fullscreen',availableDisplayModes:['fullscreen']}})
   const transport=new PostMessageTransport(iframe.contentWindow,iframe.contentWindow)
   await bridge.connect(transport)
   const loaded=new Promise((resolve,reject)=>{
@@ -29,7 +30,7 @@ async function run(i){
   for(const [k,b] of [...$('steps').children].entries())b.setAttribute('aria-pressed',i===k)
   $('next').disabled=true
   $('next').textContent=i===5?'Start again':i===4?'Negative prompts →':'Next case →'
-  $('label').textContent=item?'Case 0'+(i+1)+' of 05':'Negative cases'
+  $('label').textContent=item?'Case '+(i+1)+' of 5':'Negative cases'
   $('title').textContent=item?.description||'Invalid requests'
   $('prompt').textContent=item?.prompt||'Check that missing data and ineligible pins are rejected without changing the project.'
   $('status').textContent=item?'Calling /mcp…':'Checking inputs…'
@@ -48,12 +49,12 @@ async function run(i){
     $('result').textContent=response
     $('status').textContent='Response received · /mcp'
   }else{
-    $('neg').innerHTML='<small>LIVE MCP RESPONSES</small><h2>Three requests Auis cannot complete</h2>'
+    $('neg').innerHTML='<small>Live MCP responses</small><h2>Three requests Auis cannot complete</h2>'
     for(const [k,[name,args]] of rejected.entries()){
       const result=await client.callTool({name,arguments:args})
       if(!result.isError)throw Error('Unexpected success in case '+(k+1))
       const article=document.createElement('article')
-      article.innerHTML='<small>0'+(k+1)+' · '+name+'</small><h3>'+negative[k].prompt+'</h3><p></p>'
+      article.innerHTML='<small>'+name+'</small><h3>'+negative[k].prompt+'</h3><p></p>'
       article.querySelector('p').textContent=result.content[0].text
       $('neg').append(article)
     }

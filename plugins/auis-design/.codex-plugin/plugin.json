@@ -1,6 +1,6 @@
 {
   "name": "auis-design",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Compare UX journeys, find missing screen states and prepare a handoff for selected review comments.",
   "author": {
     "name": "Gregório Pinheiro",
@@ -29,7 +29,7 @@
       "Read",
       "Write"
     ],
-    "websiteURL": "https://auis-design-mcp.vercel.app/",
+    "websiteURL": "https://www.auis.design/",
     "supportURL": "https://auis-design-mcp.vercel.app/support",
     "privacyPolicyURL": "https://auis-design-mcp.vercel.app/privacy",
     "termsOfServiceURL": "https://auis-design-mcp.vercel.app/terms",

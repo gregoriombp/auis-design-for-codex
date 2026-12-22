@@ -1,6 +1,8 @@
 import {readFileSync as read, writeFileSync as write} from 'node:fs'
 import {fileURLToPath} from 'node:url'
 import {positive,negative} from '../server/src/cases.js'
+import {version} from '../server/src/version.js'
+const site='https://www.auis.design/'
 const base='https://auis-design-mcp.vercel.app'
 const root=fileURLToPath(new URL('../plugins/auis-design/',import.meta.url))
 const load=file=>JSON.parse(read(root+file,'utf8'))
@@ -8,15 +10,15 @@ const save=(file,data)=>write(root+file,JSON.stringify(data,null,2)+'\n')
 const plugin=load('plugin.json'),codex=load('.codex-plugin/plugin.json')
 const meta=plugin.extensions['com.openai']
 const ui=meta.interface
-const notes='Auis Design 1.1.0 adds an interactive MCP canvas alongside 31 local workflows. Golden Eye compares journeys and highlights shared screens. State Map distinguishes missing requirements from unassessed screens. Review Bridge prepares a draft for selected open pins. This release also adds .auis files and a read-only local bridge importer. No login or purchases are required.'
+const notes='Auis Design 1.2.0 redesigns the canvas to match the current Auis Design look. One journey picker replaces the row of pills. Hover to preview a path, select it to walk through each stop. A new layout routes connections between cards, with a minimap, zoom at the pointer and cards you can rearrange. The listing now links to www.auis.design. MCP tools, permissions and data handling are unchanged. No login or purchases are required.'
 for(const m of [plugin,codex]){
-  m.version='1.1.0'
+  m.version=version
   m.description='Compare UX journeys, find missing screen states and prepare a handoff for selected review comments.'
 }
 Object.assign(ui,{
   shortDescription:'Map journeys and review UI',
   longDescription:'Compare paths through a product in Golden Eye. Select a shared screen, check its required states in State Map and turn selected open pins into a draft in Review Bridge. Start with the example workspace or supply a sanitised map. The remote tools are read-only and do not fetch project files. In Codex, 31 local workflows can also build pages, document design systems and implement authorised changes. Local project access is required for code changes. Live comments need a running Auis project. Interactive views depend on host support.',
-  websiteURL:base+'/',supportURL:base+'/support',privacyPolicyURL:base+'/privacy',termsOfServiceURL:base+'/terms',
+  websiteURL:site,supportURL:base+'/support',privacyPolicyURL:base+'/privacy',termsOfServiceURL:base+'/terms',
   defaultPrompt:[positive[0].prompt,positive[2].prompt,positive[4].prompt]
 })
 codex.interface=ui

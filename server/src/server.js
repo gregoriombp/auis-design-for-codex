@@ -3,9 +3,11 @@ import { WebStandardStreamableHTTPServerTransport } from '@modelcontextprotocol/
 import { z } from 'zod'
 import { validate, analyse, handoff, boardSchema, viewSchema, id } from './core.js'
 import { sample } from './example.js'
+import { version } from './version.js'
 import { readFileSync } from 'node:fs'
 
-export const version='1.1.0'
+export { version } from './version.js'
+// Published releases keep this address. The host reads its contents live, so viewer updates need no new review.
 export const uri='ui://auis/board-v1-1-0.html'
 const html=readFileSync(new URL('../public/board.html',import.meta.url),'utf8')
 const annotations = {readOnlyHint:true,openWorldHint:false,destructiveHint:false,idempotentHint:true}

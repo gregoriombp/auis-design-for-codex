@@ -5,7 +5,9 @@ import {Client} from '@modelcontextprotocol/sdk/client/index.js'
 import {StreamableHTTPClientTransport} from '@modelcontextprotocol/sdk/client/streamableHttp.js'
 import {start} from '../local.mjs'
 import {sample} from '../src/example.js'
-import {validate,analyse,layout} from '../src/core.js'
+import {validate,analyse} from '../src/core.js'
+import {layout,W} from '../src/layout.js'
+import {version} from '../src/version.js'
 import {calls} from '../src/cases.js'
 let server,client,endpoint,tools
 before(async()=>{
@@ -14,7 +16,7 @@ before(async()=>{
     server=start();await once(server,'listening')
     endpoint='http://127.0.0.1:'+server.address().port+'/mcp'
   }
-  client=new Client({name:'Auis tests',version:'1.1.0'})
+  client=new Client({name:'Auis tests',version})
   await client.connect(new StreamableHTTPClientTransport(new URL(endpoint)))
   tools=(await client.listTools()).tools
 })
@@ -73,6 +75,30 @@ test('revisits count once per journey, cycles lay out and unmapped screens remai
   assert.equal(layout(board,a).pos.size,7)
   const r=await call('analyse_ux_flow',{board})
   assert.deepEqual(r.structuredContent.loops,a.loops)
+})
+test('published viewer address stays available and points to auis.design',async()=>{
+  const uri=tools.find(t=>t.name==='render_ux_map')._meta.ui.resourceUri
+  assert.equal(uri,'ui://auis/board-v1-1-0.html')
+  assert.match((await client.readResource({uri})).contents[0].text,/https:\/\/www\.auis\.design\//)
+})
+test('routes clear every card and cards never overlap',()=>{
+  let seed=7
+  const next=n=>(seed=seed*16807%2147483647)%n
+  for(let round=0;round<60;round++){
+    const n=2+next(58),screens=Array.from({length:n},(_,i)=>({id:'s'+i,title:'Screen '+i,states:[]}))
+    const journeys=Array.from({length:1+next(12)},(_,i)=>({name:'Journey '+i,path:Array.from({length:1+next(round%10?9:90)},()=>'s'+next(n))}))
+    const board=validate({title:'Map',slug:'map',screens,journeys}),{pos,routes}=layout(board,analyse(board)),cards=[...pos]
+    assert.equal(pos.size,n)
+    cards.forEach(([a,p],i)=>{
+      assert.ok(Number.isFinite(p.x+p.y))
+      for(const [b,q] of cards.slice(i+1))assert.ok(p.x>=q.x+W||q.x>=p.x+W||p.y>=q.y+q.h||q.y>=p.y+p.h,a+' overlaps '+b)
+    })
+    for(const r of routes)for(let i=1;i<r.points.length;i++)for(const [id,c] of cards){
+      if(id===r.from||id===r.to)continue
+      const [[x1,y1],[x2,y2]]=[r.points[i-1],r.points[i]]
+      assert.ok(Math.max(x1,x2)<=c.x+1||Math.min(x1,x2)>=c.x+W-1||Math.max(y1,y2)<=c.y+1||Math.min(y1,y2)>=c.y+c.h-1,r.from+' to '+r.to+' runs behind '+id)
+    }
+  }
 })
 test('read-only tools and no remote file access',async()=>{
   assert.equal(tools.length,5)

@@ -11,7 +11,7 @@ export function start(port=0){
     const name=file.includes('.')?file:file+'.html'
     try{
       const data=await readFile(new URL('public/'+name,import.meta.url))
-      return new Response(data,{headers:{'content-type':({'js':'text/javascript','svg':'image/svg+xml','auis':'application/json','mp4':'video/mp4'})[name.split('.').pop()]||'text/html; charset=utf-8'}})
+      return new Response(data,{headers:{'content-type':({'js':'text/javascript','svg':'image/svg+xml','auis':'application/json','mp4':'video/mp4','woff2':'font/woff2'})[name.split('.').pop()]||'text/html; charset=utf-8'}})
     }catch{return new Response('Not found',{status:404})}
   }})
 }
