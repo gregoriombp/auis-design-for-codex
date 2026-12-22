@@ -9,11 +9,11 @@ Build a page with the components your team already uses, compare the paths peopl
 
 [Explore Auis](https://www.auis.design/) · [Try the flow viewer](https://gregoriombp.github.io/auis-ux-flow/#/workspace?tour=1) · [Browse all 31 skills](./plugins/auis-design/skills) · [Report a problem](https://github.com/gregoriombp/auis-design-for-codex/issues)
 
-## Interactive canvas in 1.1.0
+## Interactive canvas in 1.2.0
 
 [Try the map](https://auis-design-mcp.vercel.app/) · [Run eight MCP checks](https://auis-design-mcp.vercel.app/demo) · [Watch the recording](https://auis-design-mcp.vercel.app/walkthrough.mp4) · [Read the release notes](CHANGELOG.md)
 
-Golden Eye compares journeys, State Map checks declared requirements and Review Bridge prepares a draft for selected open pins. The [map guide](plugins/auis-design/skills/auis-ux-flow/references/canvas.md) explains the .auis format and how to keep private project data local. Opening a map with the viewer’s file picker keeps its contents in the tab. Only send sanitised maps to the hosted MCP service. The tools never pull a repository, change a queue or publish a comment. The separate local workflows still support authorised project changes.
+Golden Eye compares journeys on one map. Hover over the journey picker to preview a path, then select it to walk through each stop. State Map checks declared requirements and Review Bridge prepares a draft for selected open pins. The [map guide](plugins/auis-design/skills/auis-ux-flow/references/canvas.md) explains the .auis format and how to keep private project data local. Opening a map with the viewer’s file picker keeps its contents in the tab. Only send sanitised maps to the hosted MCP service. The tools never pull a repository, change a queue or publish a comment. The separate local workflows still support authorised project changes.
 
 ## Install in Codex
 
@@ -75,7 +75,7 @@ To reproduce a check in a clean checkout, run `python3 scripts/sync.py`. For an 
 
 ## Source and verification
 
-Version 1.1.0 retains the original adaptations of [Auis Design at fa8e3f8](https://github.com/gregoriombp/AuisDesign/tree/fa8e3f8b9131d9956828fa6778797fb46c5c41d2/skills) and [Auis UX Flow at 6de6d30](https://github.com/gregoriombp/auis-ux-flow/tree/6de6d30af132a07974eb2b60814d0623767e3243). Four inactive setup entries are omitted. Overlapping foundation, audit, page and component instructions are consolidated. Figma library mapping and shadcn guidance live in the handoff and component workflows. Live Edit has been adapted for Codex. The standalone journey mapper and CLI workflow are included.
+Version 1.2.0 retains the original adaptations of [Auis Design at fa8e3f8](https://github.com/gregoriombp/AuisDesign/tree/fa8e3f8b9131d9956828fa6778797fb46c5c41d2/skills) and [Auis UX Flow at 6de6d30](https://github.com/gregoriombp/auis-ux-flow/tree/6de6d30af132a07974eb2b60814d0623767e3243). Four inactive setup entries are omitted. Overlapping foundation, audit, page and component instructions are consolidated. Figma library mapping and shadcn guidance live in the handoff and component workflows. Live Edit has been adapted for Codex. The standalone journey mapper and CLI workflow are included.
 
 Run `python3 scripts/check.py` with PyYAML installed to check the catalogue, manifests, icons, prompts and local links. Add `--zip` to produce two archives. The regular ZIP contains Codex and portable manifests. The directory ZIP uses only the portable format and the distinct ID `auis-design-canvas` so the original skills-only draft stays intact. Both display Auis Design. The directory package adds the OpenAI authentication declaration required for submission. The CLI package omits that portal-only field because Codex CLI 0.170.0 rejects it. Use the attached Codex ZIP or the current main branch for local installation. For a local install, substitute the absolute path to this checkout for the GitHub name in the first command.
 

@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "auis-design",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Compare UX journeys, find missing screen states and prepare a handoff for selected review comments.",
   "author": {
     "name": "Gregório Pinheiro",
@@ -31,7 +31,7 @@
           "Read",
           "Write"
         ],
-        "websiteURL": "https://auis-design-mcp.vercel.app/",
+        "websiteURL": "https://www.auis.design/",
         "supportURL": "https://auis-design-mcp.vercel.app/support",
         "privacyPolicyURL": "https://auis-design-mcp.vercel.app/privacy",
         "termsOfServiceURL": "https://auis-design-mcp.vercel.app/terms",
@@ -106,7 +106,7 @@
       },
       "publication": {
         "countries": [],
-        "release_notes": "Auis Design 1.1.0 adds an interactive MCP canvas alongside 31 local workflows. Golden Eye compares journeys and highlights shared screens. State Map distinguishes missing requirements from unassessed screens. Review Bridge prepares a draft for selected open pins. This release also adds .auis files and a read-only local bridge importer. No login or purchases are required.",
+        "release_notes": "Auis Design 1.2.0 redesigns the canvas to match the current Auis Design look. One journey picker replaces the row of pills. Hover to preview a path, select it to walk through each stop. A new layout routes connections between cards, with a minimap, zoom at the pointer and cards you can rearrange. The listing now links to www.auis.design. MCP tools, permissions and data handling are unchanged. No login or purchases are required.",
         "translations": {
           "pt-BR": {
             "subtitle": "Mapeie jornadas e revise telas",

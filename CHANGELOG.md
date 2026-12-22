@@ -1,5 +1,14 @@
 # Release notes
 
+## 1.2.0 · 21 December 2026
+
+- The canvas now uses the colours, Geist typeface, icons and controls of Auis Design for Mac, in light and dark.
+- One journey picker replaces the row of pills. Hover, focus or tap to open it. Each row previews its path on the map, and a selected journey can be walked stop by stop. All 12 supported journeys now have their own colour.
+- Golden Eye has a new layout engine. Connections run between cards instead of behind them, shared connections show one line per journey and revisits are dashed.
+- Zoom follows the pointer. A minimap appears when part of the map is off screen, cards can be rearranged by hand and titles stay readable when zoomed out. Panels leave room for the host’s message box in full screen.
+- The plugin listing and the canvas link to [www.auis.design](https://www.auis.design/).
+- MCP tools, the .auis format and data handling are unchanged. The published viewer address stays the same, so 1.1.0 installations also receive the new canvas.
+
 ## 1.1.0 · 9 December 2026
 
 - Golden Eye shows ordered journeys on a shared canvas. Filter paths, inspect intersections and trace revisits.

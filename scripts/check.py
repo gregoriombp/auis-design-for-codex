@@ -57,6 +57,7 @@ def validate():
     for key, limit in (("displayName", 30), ("shortDescription", 30),
                        ("developerName", 80), ("longDescription", 4000)):
         check(0 < len(ui[key].strip()) <= limit, key)
+    check(ui["websiteURL"] == main["homepage"] == "https://www.auis.design/", "Website")
     for key in ("websiteURL", "supportURL", "termsOfServiceURL", "privacyPolicyURL"):
         check(ui[key].startswith("https://"), key)
     prompts = ui["defaultPrompt"]
