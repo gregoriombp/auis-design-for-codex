@@ -18,6 +18,7 @@ MERGED = {
     "auis-new-component": "auis-component", "auis-new-page": "auis-page",
     "figma-code-library-import": "auis-handoff", "shadcn": "auis-component",
 }
+RENAMED = {"auis-ux-flow": "auis-ux-flow-golden-eye"}
 # Only these installed resources have a one-to-one source. Other files are inputs
 # to a curated workflow, including helper scripts which were deliberately removed.
 RESOURCES = {
@@ -69,17 +70,17 @@ def index(source, tree):
         name, filename = match.groups()
         if name in INACTIVE:
             continue
-        dest = MERGED.get(name, name)
+        dest = MERGED.get(name) or RENAMED.get(name, name)
         target = None
         if filename in ("SKILL.md", "SKILL.codex.md"):
             if filename == "SKILL.md" and path[:-8] + "SKILL.codex.md" in tree:
                 continue
             if name not in MERGED:
-                target = SKILLS / name / "SKILL.md"
+                target = SKILLS / dest / "SKILL.md"
         elif filename in RESOURCES.get(name, set()):
             if filename in ("slop-probe.js", "critique-probe.js"):
                 filename = "scripts/" + filename
-            target = SKILLS / name / filename
+            target = SKILLS / dest / filename
         result[path] = (blob, dest, target)
     return result
 

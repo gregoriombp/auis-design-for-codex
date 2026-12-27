@@ -1,0 +1,4 @@
+interface:
+  display_name: "Golden Eye"
+  short_description: "Compare journeys on an interactive canvas"
+  default_prompt: "Use $auis-ux-flow-golden-eye to compare guest and member checkout on one canvas."

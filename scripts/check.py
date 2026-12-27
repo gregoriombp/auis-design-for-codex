@@ -70,7 +70,7 @@ def validate():
         _, _, w, h = map(float, svg.attrib["viewBox"].split())
         check(w == h and w >= 48 and svg.find("{http://www.w3.org/2000/svg}path") is not None, key)
     docs = list((PLUGIN / "skills").glob("*/SKILL.md"))
-    check(len(docs) == len(list((PLUGIN / "skills").iterdir())) == 31, "Skill count")
+    check(len(docs) == len(list((PLUGIN / "skills").iterdir())) == 32, "Skill count")
     for doc in docs:
         name = doc.parent.name
         check(re.fullmatch("[a-z0-9]+(-[a-z0-9]+)*", name) and len(PLUGIN.name + ":" + name) <= 64, name)

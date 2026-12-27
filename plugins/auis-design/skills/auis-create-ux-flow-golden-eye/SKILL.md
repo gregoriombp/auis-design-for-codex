@@ -1,6 +1,6 @@
 ---
 name: auis-create-ux-flow-golden-eye
-description: "Create a compiled Golden Eye React Flow page inside an existing Auis /auis/ux-flow hub when explicitly requested. Overlay related journeys with scenario lenses, State Mode previews and Review Bridge comments. Standalone maps use auis-ux-flow."
+description: "Create a compiled Golden Eye React Flow page inside an existing Auis /auis/ux-flow hub when explicitly requested. Overlay related journeys with scenario lenses, State Mode previews and Review Bridge comments. Standalone maps use auis-ux-flow-golden-eye."
 ---
 
 # Create a Golden Eye hub view

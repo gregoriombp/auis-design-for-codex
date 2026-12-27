@@ -1,6 +1,6 @@
 ---
 name: auis-update-ux-flow
-description: "Change the graph or update history of an existing Auis UX Flow hub page, including Golden Eye pages at app/auis/ux-flow/*/page.tsx. Use auis-ux-flow for standalone .flow.js maps and the Flow Bridge workflow for queued suggestions."
+description: "Change the graph or update history of an existing Auis UX Flow hub page, including Golden Eye pages at app/auis/ux-flow/*/page.tsx. Use auis-ux-flow-golden-eye for standalone .flow.js maps and the Flow Bridge workflow for queued suggestions."
 ---
 
 # Update a hub journey

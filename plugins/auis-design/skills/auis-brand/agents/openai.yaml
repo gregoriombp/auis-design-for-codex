@@ -2,3 +2,5 @@ interface:
   display_name: "Brand identity"
   short_description: "Apply a product name, positioning and mark"
   default_prompt: "Use $auis-brand to check the uploaded logo and wire it into the app shell."
+policy:
+  allow_implicit_invocation: false
