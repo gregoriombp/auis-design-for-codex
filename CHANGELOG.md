@@ -1,10 +1,10 @@
 # Release notes
 
-## 1.3.0 · unreleased
+## 1.3.0 · 26 December 2026
 
-- Golden Eye opens on the canvas. `auis-ux-flow` is now `auis-ux-flow-golden-eye`, so a request for a golden eye reaches the standalone map instead of the hub page workflow. A prompt that calls `$auis-ux-flow` needs the new name.
-- The skill no longer creates a page, route or file in the project unless asked. It asks before saving a local .auis file and offers the offline board when the host cannot show the canvas.
-- Eleven workflows that need a full Auis project now run only when called by name: `auis-setup`, `auis-brand`, `auis-update-states`, `auis-create-ux-flow`, `auis-create-ux-flow-golden-eye`, `auis-update-ux-flow`, `auis-import-figma-flow`, `auis-project-build-solve`, `auis-review-bridge-solve`, `auis-edit-bridge-solve` and `auis-flow-bridge-solve`.
+- Golden Eye opens on the canvas. `auis-ux-flow` is now `auis-ux-flow-golden-eye`, so a request for a golden eye reaches the standalone map instead of the hub page workflow. `$auis-ux-flow` still works when called by name and will be removed in a later version.
+- The skill no longer creates a page, route or file in the project unless asked. It asks before a map built from the project is sent to the hosted canvas, and offers a local .auis file or the offline board instead.
+- Ten workflows that need a full Auis project now run only when called by name: `auis-setup`, `auis-brand`, `auis-update-states`, `auis-create-ux-flow`, `auis-create-ux-flow-golden-eye`, `auis-update-ux-flow`, `auis-import-figma-flow`, `auis-project-build-solve`, `auis-review-bridge-solve` and `auis-flow-bridge-solve`. A project created with Auis keeps its own copy of each, which still starts without being named.
 - MCP tools, the .auis format, permissions and data handling are unchanged. The plugin still has 31 workflows.
 
 ## 1.2.0 · 21 December 2026

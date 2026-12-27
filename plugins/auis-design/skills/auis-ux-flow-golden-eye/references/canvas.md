@@ -16,7 +16,8 @@ Use up to 60 screens, 12 journeys, 90 stops per path and 100 pins. IDs start wit
 
 ## Choose a surface
 
-- For a local or sensitive project, save the map in the project and open its .auis file with the host file viewer. For an offline diagram keep using the bundled UX Flow viewer. Do not send local project content remotely just to get a preview.
-- For an explicitly requested remote analysis, minimise the board first. Omit code, URLs, tokens, personal data and unrelated feedback. Never forward a private comment without permission. Use `example: true` only when the user requests the sample workspace. Do not substitute it for a missing map.
+- The canvas tools run on the hosted Auis service. Ask before the first call that sends a map built from the project, naming what is sent. A request that names the hosted canvas or the example workspace is already a yes, and one yes covers the conversation.
+- If the user declines, or says the project is sensitive, offer to save the map in the project and open its .auis file with the host file viewer, or use the bundled UX Flow viewer for an offline diagram. Ask before saving. Do not send local project content remotely without that yes.
+- Before any remote call, minimise the board. Omit code, URLs, tokens, personal data and unrelated feedback. Never forward a private comment without permission. Use `example: true` only when the user requests the sample workspace. Do not substitute it for a missing map.
 - Pass `board` to `analyse_ux_flow` to compare shared screens, revisits and unmapped nodes. Use `analyse_state_coverage` to compare observed and required states, optionally with `screenId`. Call `render_ux_map` with `view` set to `golden`, `states` or `review` to show the requested visual. In a text-only host, report the structured results and offer the local file.
 - For a draft, call `prepare_review` with only selected open pin IDs and a sanitised map. Check each against the live bridge before acting. The tool never writes to a project. Do not treat locally created pins as server records. A handoff is a plan request and grants no permission to edit, post or resolve.

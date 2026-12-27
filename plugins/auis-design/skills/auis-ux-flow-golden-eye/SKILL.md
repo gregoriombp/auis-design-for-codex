@@ -9,7 +9,9 @@ description: "Open a Golden Eye canvas that compares several product journeys on
 
 A request to see, open, map or compare journeys ends in the **canvas**. Follow the [canvas format and tool selection guide](references/canvas.md) and show the result with the host's Auis map tools. Do not create a page, route or file in the project for this.
 
-The map tools are remote. Send only a sanitised map. For private project data prefer a local .auis file, and ask before saving it. Create or edit files only when the user asks for one, asks for an offline board, or the project already keeps the board in `ux-flows/`. If the host cannot show the canvas, report the structured result and offer the offline board.
+The map tools are remote. Before the first call that sends a map built from this project, say in one sentence what leaves the machine (screen titles, state labels and journey names; no code, URLs, tokens or personal data) and that it goes to the hosted Auis service, then wait for a yes. A request that already names the hosted canvas, or asks for the example workspace, counts as that yes. One yes covers the conversation. If the user declines, offer a local .auis file or the offline board, and ask before saving either.
+
+Create or edit files only when the user asks for one, asks for an offline board, or the project already keeps the board in `ux-flows/`. If the host cannot show the canvas, report the structured result and offer the offline board.
 
 A React Flow page inside an Auis `/auis/ux-flow` hub, FigJam and Figma imports are separate work. Do it only when the user names that destination.
 

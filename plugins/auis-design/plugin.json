@@ -106,7 +106,7 @@
       },
       "publication": {
         "countries": [],
-        "release_notes": "Auis Design 1.3.0 opens Golden Eye on the canvas and writes no files unless asked. auis-ux-flow is now auis-ux-flow-golden-eye. Eleven skills that need a full Auis project run only when called by name. MCP tools, permissions and data handling are unchanged. No login or purchases are required.",
+        "release_notes": "Auis Design 1.3.0 opens Golden Eye on the canvas, asks before a project map is sent and writes no files unless asked. auis-ux-flow is now auis-ux-flow-golden-eye, and the old name still works when called. Ten skills that need a full Auis project run only when called by name. MCP tools, permissions and data handling are unchanged. No login or purchases are required.",
         "translations": {
           "pt-BR": {
             "subtitle": "Mapeie jornadas e revise telas",
