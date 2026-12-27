@@ -6,7 +6,7 @@ const home='https://www.auis.design/'
 const contact=`<a href="${issues}">GitHub support</a>`
 const intro=`<a href="${home}">Auis Design</a> · Gregório Pinheiro · 21 December 2026`
 const pages={
-  privacy:['Privacy policy',`<p>Gregório Pinheiro operates the Auis Design plugin, its MCP service and this viewer. This policy covers version 1.2.0. Use these tools to inspect product journeys, compare screen states and prepare design feedback.</p>
+  privacy:['Privacy policy',`<p>Gregório Pinheiro operates the Auis Design plugin, its MCP service and this viewer. This policy covers version 1.3.0. Use these tools to inspect product journeys, compare screen states and prepare design feedback.</p>
 <h2>Which information is used?</h2>
 <p>For a remote tool call, your host sends the selected tool arguments to this service. They may include a map title and slug, screen and pin IDs, state labels, journey paths, notes, feedback text and the view you requested. The service uses these fields to compute and return the requested map, coverage report or draft. The example uses fictional data. No Auis account, payment details, API key, source repository or full chat history is required.</p>
 <p>Only send material you may share. Remove personal information, source code, credentials, confidential text and private routes. Pin text is feedback supplied by the user. The remote tools have no ability to fetch project files or addresses, publish feedback or change a queue.</p>

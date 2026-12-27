@@ -7,7 +7,7 @@ description: "Triage, reply to or implement existing Auis Review Mode comments a
 
 ## Review Bridge canvas
 
-For a read-only visual review, use the [Auis map guide](../auis-ux-flow/references/canvas.md). To merge a local bridge snapshot into an existing map, run `node scripts/import-pins.mjs input.auis new-file.auis 3000` from this skill, replacing both paths and the known local port. Set the token only in the local environment if required. The [importer](scripts/import-pins.mjs) reads matching diagram pins and excludes author fields. The output can contain private feedback. Keep it local. Recheck actual statuses before acting. For pins created only in the viewer, export or copy the draft. Never claim it was posted.
+For a read-only visual review, use the [Auis map guide](../auis-ux-flow-golden-eye/references/canvas.md). To merge a local bridge snapshot into an existing map, run `node scripts/import-pins.mjs input.auis new-file.auis 3000` from this skill, replacing both paths and the known local port. Set the token only in the local environment if required. The [importer](scripts/import-pins.mjs) reads matching diagram pins and excludes author fields. The output can contain private feedback. Keep it local. Recheck actual statuses before acting. For pins created only in the viewer, export or copy the draft. Never claim it was posted.
 
 ## Select the right queue
 

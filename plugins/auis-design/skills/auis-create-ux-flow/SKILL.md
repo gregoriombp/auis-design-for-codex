@@ -1,6 +1,6 @@
 ---
 name: auis-create-ux-flow
-description: "Add a single-journey React Flow page to an existing Auis UX Flow hub at /auis/ux-flow. Use only for an explicitly requested hub page, including branches within one journey. For standalone boards use auis-ux-flow."
+description: "Add a single-journey React Flow page to an existing Auis UX Flow hub at /auis/ux-flow. Use only for an explicitly requested hub page, including branches within one journey. For standalone boards use auis-ux-flow-golden-eye."
 ---
 
 # Add one journey to the Auis hub

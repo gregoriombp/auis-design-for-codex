@@ -31,7 +31,7 @@ class SyncTest(unittest.TestCase):
         self.path = Path("skills/build/auis-setup/SKILL.md")
         self.flow_path = Path("skills/auis-ux-flow/assets/viewer.html")
         self.target = self.root / SKILLS / "auis-setup/SKILL.md"
-        self.viewer = self.root / SKILLS / "auis-ux-flow/assets/viewer.html"
+        self.viewer = self.root / SKILLS / "auis-ux-flow-golden-eye/assets/viewer.html"
         self.pending = self.root / "sync/REVIEW.md"
         self.lock = self.root / "sync/sources.json"
         for repo in self.repos.values():

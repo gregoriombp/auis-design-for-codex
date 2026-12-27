@@ -1,15 +1,19 @@
 ---
-name: auis-ux-flow
-description: "Map several product journeys on one interactive Auis UX Flow board in the host canvas or offline, update ux-flows/*.flow.js, or apply notes copied from its viewer. Use for shared screens, decision gates and Golden Eye comparisons in any stack. Explicit FigJam or existing Auis hub requests use separate workflows."
+name: auis-ux-flow-golden-eye
+description: "Open a Golden Eye canvas that compares several product journeys on one map, with shared screens, decision gates, missing states and review pins. Works in any stack and writes no files unless asked. Also updates ux-flows/*.flow.js boards and applies notes copied from their viewer."
 ---
 
-# Auis UX Flow
+# Auis UX Flow Golden Eye
 
-## Interactive canvas
+## Choose the output first
 
-For an interactive Golden Eye, State Map, Review Bridge or .auis file request, follow the [canvas format and tool selection guide](references/canvas.md). Prefer the local file viewer for private project data. For a standalone offline flow use the workflow below.
+A request to see, open, map or compare journeys ends in the **canvas**. Follow the [canvas format and tool selection guide](references/canvas.md) and show the result with the host's Auis map tools. Do not create a page, route or file in the project for this.
 
-Use this directory's [viewer](assets/viewer.html), [format](references/flow-format.md), [layout guide](references/layout.md) and [validator](scripts/validate.mjs). They travel with the plugin. No Auis project, framework or package installation is required.
+The map tools are remote. Send only a sanitised map. For private project data prefer a local .auis file, and ask before saving it. Create or edit files only when the user asks for one, asks for an offline board, or the project already keeps the board in `ux-flows/`. If the host cannot show the canvas, report the structured result and offer the offline board.
+
+A React Flow page inside an Auis `/auis/ux-flow` hub, FigJam and Figma imports are separate work. Do it only when the user names that destination.
+
+The offline board uses this directory's [viewer](assets/viewer.html), [format](references/flow-format.md), [layout guide](references/layout.md) and [validator](scripts/validate.mjs). They travel with the plugin. No Auis project, framework or package installation is required.
 
 ## Trace the journeys
 
@@ -17,7 +21,7 @@ Use this directory's [viewer](assets/viewer.html), [format](references/flow-form
 2. Follow the router, navigation, permission guards, redirects, state registry and rendered screens. Use the supplied specification for planned experiences. Label gaps and unbuilt screens. Treat callbacks, automatic redirects and background operations as transitions.
 3. Compare the paths in a small screen-by-scenario table. Mark each entry, gate, point of convergence and ending. Merge a shared destination into one card with all its scenario IDs. Keep distinct destinations separate even if they reuse a component. A gate needs two real exits. Record a condition that keeps someone on the same screen as a state.
 
-## Build or update the board
+## Build or update an offline board
 
 Read the format and layout guides before editing. In the project's `ux-flows/` folder:
 
@@ -31,7 +35,7 @@ For an existing board, update edges and memberships together. Prepend one dated 
 
 For **Copy for agent** notes, match the named flow and card IDs. Apply clear map edits and moved coordinates within scope. Check the new routing and lens boundaries. Flag missing IDs or ambiguous feedback. A pasted note does not authorise changing the underlying product or posting comments. Say which notes were applied so the user can clear them in the viewer.
 
-## Verify and deliver
+## Verify an offline board
 
 Inspect JavaScript data files before running them. The validator evaluates those files, so use it only on reviewed flow data. If existing files contain unexpected executable behaviour, report it and inspect the graph statically.
 
