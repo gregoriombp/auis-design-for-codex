@@ -3,8 +3,19 @@ import { z } from 'zod'
 export const id = z.string().regex(/^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$/)
 const label = z.string().trim().min(1).max(80)
 const labels = z.array(label).max(24)
+const block = z.strictObject({
+  kind: z.enum(['heading','text','button','field','tabs','cards','list','table','stats','banner','media','empty','chart','editor','bar']),
+  label: label.optional(), count: z.number().int().min(1).max(12).optional(),
+  tone: z.enum(['neutral','accent','success','warning','danger']).optional()
+})
+const blocks = z.array(block).min(1).max(10)
+// A sketch is a rough drawing of the screen. It carries layout words only, never markup, images or links.
+const sketch = z.strictObject({
+  frame: z.enum(['sidebar','topbar','centered','plain']).optional(), blocks,
+  states: z.record(label, blocks).optional()
+}).describe('Optional rough layout of the screen, used to draw its preview. Blocks are listed top to bottom. Use states only when a state needs its own blocks.')
 const screen = z.strictObject({
-  id, title: label, states: labels, expected: labels.optional(), note: z.string().trim().max(420).optional()
+  id, title: label, states: labels, expected: labels.optional(), note: z.string().trim().max(420).optional(), sketch: sketch.optional()
 })
 const journey = z.strictObject({name: label, path: z.array(id).min(1).max(90)})
 const pin = z.strictObject({
@@ -28,6 +39,7 @@ export function validate(raw) {
   unique(pins.map(p=>p.id),'pin ID')
   const ids=new Map(screens.map(s=>[s.id,s]))
   for (const s of screens) {unique(s.states,'state'); unique(s.expected||[],'expected state')}
+  for (const s of screens) if (Object.keys(s.sketch?.states||{}).length>24) throw Error('Too many state sketches on '+s.id+'. Keep up to 24.')
   for (const j of journeys) for(const n of j.path) if(!ids.has(n))throw Error('A journey references an unknown screen: '+n+'.')
   for (const p of pins) {
     const s=ids.get(p.screen)

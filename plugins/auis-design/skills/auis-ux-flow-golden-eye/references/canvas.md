@@ -12,6 +12,20 @@ An .auis file contains plain JSON. A minimal example follows.
 {"title":"Checkout","slug":"checkout","screens":[{"id":"cart","title":"Basket","states":["Ready","Empty"]},{"id":"pay","title":"Payment","states":["Ready"],"expected":["Ready","Declined"]}],"journeys":[{"name":"Pay now","path":["cart","pay"]}],"pins":[{"id":"R-1","screen":"pay","state":"Declined","text":"Keep the basket available.","status":"open"}]}
 ```
 
+## Sketch each screen
+
+The canvas draws a card for every screen from its `sketch`. Without one, the card shows only the title. Add a sketch to each screen you have read, so the map shows what the journey passes through.
+
+```json
+{"id":"pay","title":"Payment","states":["Ready","Declined"],"sketch":{"frame":"centered","blocks":[{"kind":"heading","label":"Payment"},{"kind":"field","count":3},{"kind":"button","label":"Pay now"}],"states":{"Declined":[{"kind":"banner","tone":"danger","label":"Card declined"},{"kind":"heading","label":"Payment"},{"kind":"field","count":3},{"kind":"button","label":"Try again"}]}}}
+```
+
+- `frame` is the page shell: `sidebar`, `topbar`, `centered` for a dialog or form, or `plain` for a full-bleed tool. The default is `sidebar`.
+- `blocks` lists up to ten parts from top to bottom. Kinds: `heading`, `text`, `button`, `field`, `tabs`, `cards`, `list`, `table`, `stats`, `banner`, `media`, `empty`, `chart`, `editor` and `bar`. `count` repeats a part up to 12 times. `tone` is `neutral`, `accent`, `success`, `warning` or `danger`.
+- `label` is a short interface word that is on the screen, such as a heading or a button, up to 80 characters. Never put customer data, names, emails, amounts or copy from a private record in a label. Leave it out when unsure.
+- `states` is optional. The canvas already adapts the base blocks for loading, empty, error, success, read-only and unsaved states from the state's name. Add an entry only when a state changes the layout, keyed by the exact state label, with up to 24 entries per screen.
+- Describe what the code renders. Do not design a screen that is not built. A sketch is a drawing of the layout, never a capture. It carries no images, markup, links or styles, and the tools reject any other field.
+
 Use up to 60 screens, 12 journeys, 90 stops per path and 100 pins. IDs start with a letter or digit, followed by letters, digits, underscores or hyphens, up to 80 characters. State labels are case-sensitive. Use up to 24 unique observed labels per screen. List required labels only when supported by a specification or user statement. Pin IDs must be unique. Omit pins unless needed. Files are limited to 256 KB. Remote boards must also fit 100,000 JSON characters.
 
 ## Choose a surface

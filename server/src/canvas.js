@@ -1,6 +1,7 @@
 // Golden Eye. Builds the map once, then paints lenses, hover traces and steps as class changes so they can animate.
 import { W, layout, bounds, direct, hook, strand, offsets, head } from './layout.js'
 import { icon } from './icons.js'
+import { preview } from './sketch.js'
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v))
 const calm=matchMedia('(prefers-reduced-motion:reduce)')
 export const MIN=.14,MAX=2.4
@@ -10,19 +11,16 @@ export function mountCanvas(stage,{board,stats,colour,esc,gaps,onSelect,insets})
   const cam={x:0,y:0,z:1},links=map.routes,plane=stage.querySelector('.plane'),mini=stage.querySelector('.minimap')
   let frame,view={lens:-1,step:-1,focus:''},hovered='',touched=false
 
-  const dots=m=>m.slice(0,8).map(j=>`<i style="--c:${colour(j)}"></i>`).join('')
   const bar=s=>{
     const all=[...new Set([...s.states,...s.expected||[]])]
-    if(!all.length)return ''
-    const miss=gaps(s.id).length
-    return `<span class="meter" aria-hidden="true">${all.slice(0,12).map(t=>`<i class="${s.states.includes(t)?'':'miss'}"></i>`).join('')}</span><span class="${miss?'lack':''}">${miss?miss+' missing':s.states.length+(s.states.length===1?' state':' states')}</span>`
+    return `<span class="meter" aria-hidden="true">${all.slice(0,8).map(t=>`<i class="${s.states.includes(t)?'':'miss'}"></i>`).join('')}</span>`
   }
   const box=map.bounds,pad=60
-  plane.innerHTML=`<svg class="wires" width="1" height="1" aria-hidden="true">${links.map((l,i)=>`<g data-link="${i}"${l.back?' class="back"':''}>${l.via.map(j=>`<path class="strand" data-j="${j}" style="--c:${colour(j)}"/>`).join('')}<path class="run"/><path class="tip"/></g>`).join('')}</svg>
+  plane.innerHTML=`<svg class="wires" width="1" height="1" aria-hidden="true">${links.map((l,i)=>`<g data-link="${i}"${l.back?' class="back"':''}>${l.via.map(j=>`<path class="strand" data-j="${j}" style="--c:${colour(j)}"/>`).join('')}<path class="tip"/></g>`).join('')}</svg>
     ${map.shelf===null?'':`<span class="shelf" style="left:0;top:${map.shelf}px">Outside all journeys</span>`}
     ${board.screens.map((s,i)=>{
-      const p=pos.get(s.id),m=stats.membership[s.id]
-      return `<button type="button" class="node" data-id="${s.id}" style="width:${W}px;height:${p.h}px" ><span class="top"><span class="no">${String(i+1).padStart(2,'0')}</span><span class="dots">${dots(m)}</span></span><strong>${esc(s.title)}</strong><span class="base">${bar(s)}</span></button>`
+      const p=pos.get(s.id)
+      return `<button type="button" class="node" data-id="${s.id}" style="width:${W}px;height:${p.h}px"><span class="shot">${preview(s,s.states[0])}</span><span class="foot"><span class="no">${String(i+1).padStart(2,'0')}</span><strong>${esc(s.title)}</strong>${bar(s)}</span></button>`
     }).join('')}`
   const nodes=new Map([...plane.querySelectorAll('.node')].map(n=>[n.dataset.id,n]))
   const groups=[...plane.querySelectorAll('g')]
@@ -38,7 +36,8 @@ export function mountCanvas(stage,{board,stats,colour,esc,gaps,onSelect,insets})
     for(const s of board.screens){
       const node=nodes.get(s.id),n=list.filter(p=>p.screen===s.id&&(p.status||'open')==='open').length
       node.querySelector('.pin')?.remove()
-      node.setAttribute('aria-label',s.title+(n?`, ${n} open pin${n===1?'':'s'}`:''))
+      const miss=gaps(s.id).length
+      node.setAttribute('aria-label',s.title+(miss?`, ${miss} missing state${miss===1?'':'s'}`:'')+(n?`, ${n} open pin${n===1?'':'s'}`:''))
       if(n)node.insertAdjacentHTML('beforeend',`<span class="pin">${n}</span>`)
     }
   }
@@ -132,7 +131,6 @@ export function mountCanvas(stage,{board,stats,colour,esc,gaps,onSelect,insets})
       const lit=on&&lens>=0
       g.classList.toggle('lit',lit)
       for(const s of g.querySelectorAll('.strand'))s.classList.toggle('off',lit&&+s.dataset.j!==lens)
-      if(lit)g.querySelector('.run').setAttribute('d',g.querySelector(`.strand[data-j="${lens}"]`).getAttribute('d'))
     })
     paintMini()
   }
@@ -181,7 +179,18 @@ export function mountCanvas(stage,{board,stats,colour,esc,gaps,onSelect,insets})
   // Keyboard activation still arrives as a click with no pointer detail.
   plane.addEventListener('click',e=>{const n=e.target.closest('.node');if(n&&!e.detail)onSelect(n.dataset.id,true)})
   plane.addEventListener('dblclick',e=>{const n=e.target.closest('.node');if(n){onSelect(n.dataset.id,false);centre(n.dataset.id,Math.max(1,cam.z))}})
-  const hover=id=>{if(id!==hovered&&!drag){hovered=id;if(view.lens<0)paint()}}
+  // A hovered card flips through its observed states.
+  let reel
+  function flip(id){
+    clearInterval(reel)
+    for(const [key,n] of nodes)if(key!==id&&n.dataset.at){delete n.dataset.at;n.querySelector('.shot').innerHTML=preview(screenOf(key),screenOf(key).states[0])}
+    const s=id&&screenOf(id)
+    if(!s||s.states.length<2||calm.matches)return
+    let k=0
+    reel=setInterval(()=>{k=(k+1)%s.states.length;const n=nodes.get(id);n.dataset.at=k;n.querySelector('.shot').innerHTML=preview(s,s.states[k])},1100)
+  }
+  const screenOf=id=>board.screens.find(s=>s.id===id)
+  const hover=id=>{if(id!==hovered&&!drag){hovered=id;flip(id);if(view.lens<0)paint()}}
   plane.addEventListener('pointerover',e=>{if(e.pointerType==='mouse')hover(e.target.closest('.node')?.dataset.id||'')})
   plane.addEventListener('pointerleave',()=>hover(''))
   plane.addEventListener('focusin',e=>{const n=e.target.closest('.node');if(n?.matches(':focus-visible')){hover(n.dataset.id);reveal(n.dataset.id)}})
@@ -207,7 +216,7 @@ export function mountCanvas(stage,{board,stats,colour,esc,gaps,onSelect,insets})
     plane.classList.add('tidying');setTimeout(()=>plane.classList.remove('tidying'),420)
     nodes.forEach((_,id)=>put(id));links.forEach((_,i)=>route(i));stage.classList.remove('arranged');drawMini();paint();fit()
   }
-  function destroy(){cancelAnimationFrame(frame);removeEventListener('pointermove',move);removeEventListener('pointerup',up);removeEventListener('pointercancel',up)}
+  function destroy(){cancelAnimationFrame(frame);clearInterval(reel);removeEventListener('pointermove',move);removeEventListener('pointerup',up);removeEventListener('pointercancel',up)}
   return {paint,badges,fit,zoomBy,zoomTo:z=>{const r=room();zoomAt(z,r.x+r.w/2,r.y+r.h/2,240)},centre,reveal,pan,tidy,destroy,resized:()=>touched?apply():fit(0),get zoom(){return cam.z}}
 }
 export const canvasMarkup=`<div class="stage" id="canvas" tabindex="0" role="group" aria-label="Journey map. Use the arrow keys to pan, plus and minus to zoom, and zero to fit.">
