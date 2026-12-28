@@ -10,7 +10,7 @@ const save=(file,data)=>write(root+file,JSON.stringify(data,null,2)+'\n')
 const plugin=load('plugin.json'),codex=load('.codex-plugin/plugin.json')
 const meta=plugin.extensions['com.openai']
 const ui=meta.interface
-const notes='Auis Design 1.3.0 opens Golden Eye on the canvas, asks before a project map is sent and writes no files unless asked. auis-ux-flow is now auis-ux-flow-golden-eye, and the old name still works when called. Ten skills that need a full Auis project run only when called by name. MCP tools, permissions and data handling are unchanged. No login or purchases are required.'
+const notes='Auis Design 1.4.0 redraws the canvas. Golden Eye cards show a sketch of each screen, a screen opens in place with its states beside it, State Map is a sheet of state previews with missing ones outlined, and Review Bridge opens from the header. A map may carry an optional layout sketch per screen (block types and short labels, no images, markup or links), which the Golden Eye skill sends after asking. Maps made for 1.3.0 still open. Tool names, permissions and read-only behaviour are unchanged. No login or purchases are required.'
 for(const m of [plugin,codex]){
   m.version=version
   m.description='Compare UX journeys, find missing screen states and prepare a handoff for selected review comments.'

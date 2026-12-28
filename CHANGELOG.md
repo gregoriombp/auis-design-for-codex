@@ -1,5 +1,17 @@
 # Release notes
 
+## 1.4.0 · 27 December 2026
+
+- The canvas is redrawn. Golden Eye cards show a sketch of each screen, so a journey reads as the screens it passes through. Connections are thin lines, one per journey, with no moving dashes.
+- A card opens its screen in place, with its states beside it and the screens it leads to. Walk plays the journey from there, one stop at a time. Arrow keys step through it and Escape goes back.
+- State Map is now a sheet of state previews grouped by screen, with a ring for required states built. A state that is required and missing is a dashed frame, and opening it offers a request to build it.
+- Ask Codex about this state drafts a short note for the thread. Nothing is sent until you press Send, and Copy works where the host cannot send.
+- Review Bridge leaves the tab bar. It opens from the header when a map carries pins, and a request for the review view still opens it. Drafting a handoff works as before.
+- In a conversation, the inline view is a compact card that plays one journey and opens the full canvas. Open a map, Export .auis and the help links live in one menu. A file can be dropped on the viewer, and a file that is not a map explains why.
+- A screen may carry an optional `sketch`: a frame and up to ten blocks, such as a heading, cards or a table, with short labels. It holds no images, markup or links. The Golden Eye skill now sends one for each screen it has read, after asking. This is the only change to the tool contract, and it is additive.
+- Maps and .auis files made for 1.3.0 still open. Their cards show the screen title over a plain outline. Tool names, descriptions, permissions and read-only behaviour are unchanged, and the published viewer address stays the same. The plugin still has 31 workflows.
+- Help, privacy and terms pages share the new look. The privacy policy now names the layout sketch among the fields a map can include. The MCP checks page runs its eight checks as one list.
+
 ## 1.3.0 · 26 December 2026
 
 - Golden Eye opens on the canvas. `auis-ux-flow` is now `auis-ux-flow-golden-eye`, so a request for a golden eye reaches the standalone map instead of the hub page workflow. `$auis-ux-flow` still works when called by name and will be removed in a later version.

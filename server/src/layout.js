@@ -1,7 +1,7 @@
 // Layered left-to-right layout. A connection that spans several columns reserves its own lane in each one,
 // so lines travel between cards and never behind them.
-export const W=172
-const H=106,ROW=40,STRAND=5,PORT=13,EDGE=15
+export const W=224
+const H=186,ROW=40,STRAND=5,PORT=13,EDGE=15
 const spread=n=>n<2?0:Math.min(STRAND*(n-1),22)
 const sum=l=>l.reduce((a,b)=>a+b,0)
 

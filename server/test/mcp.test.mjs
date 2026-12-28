@@ -9,6 +9,10 @@ import {validate,analyse} from '../src/core.js'
 import {layout,W} from '../src/layout.js'
 import {version} from '../src/version.js'
 import {calls} from '../src/cases.js'
+import {preview} from '../src/sketch.js'
+import {readFileSync} from 'node:fs'
+// What the published 1.3.0 plugin was reviewed against: its tool definitions and the map its skill sends.
+const published=JSON.parse(readFileSync(new URL('published-1.3.0.json',import.meta.url),'utf8'))
 let server,client,endpoint,tools
 before(async()=>{
   if(process.env.MCP_TEST_URL)endpoint=process.env.MCP_TEST_URL
@@ -99,6 +103,40 @@ test('routes clear every card and cards never overlap',()=>{
       assert.ok(Math.max(x1,x2)<=c.x+1||Math.min(x1,x2)>=c.x+W-1||Math.max(y1,y2)<=c.y+1||Math.min(y1,y2)>=c.y+c.h-1,r.from+' to '+r.to+' runs behind '+id)
     }
   }
+})
+test('the published 1.3.0 contract still holds: same tools, and only an optional sketch added',async()=>{
+  assert.deepEqual(tools.map(t=>t.name),published.tools.map(t=>t.name))
+  for(const old of published.tools){
+    const now=structuredClone(tools.find(t=>t.name===old.name))
+    const screen=now.inputSchema.properties.board?.properties.screens.items
+    if(screen){
+      assert.ok(!screen.required.includes('sketch'),'sketch must stay optional')
+      delete screen.properties.sketch
+    }
+    for(const k of ['title','description','inputSchema','annotations','_meta'])assert.deepEqual(now[k],old[k],old.name+' changed its '+k)
+  }
+})
+test('a map made for 1.3.0, with no sketches, passes every tool unchanged',async()=>{
+  const board=published.board
+  assert.ok(board.screens.every(s=>!('sketch' in s)))
+  const [flow,cover,review,map]=await Promise.all([call('analyse_ux_flow',{board}),call('analyse_state_coverage',{board}),call('prepare_review',{board,pinIds:['R-01']}),call('render_ux_map',{board,view:'review'})])
+  for(const r of [flow,cover,review,map])assert.ok(!r.isError,r.content[0].text)
+  assert.deepEqual(flow.structuredContent.shared,['home','editor','review','live'])
+  assert.equal(cover.structuredContent.covered,8);assert.equal(cover.structuredContent.required,11)
+  assert.deepEqual(map._meta.board,validate(board))
+  assert.equal(map.structuredContent.view,'review')
+  for(const s of validate(board).screens)assert.match(preview(s,s.states[0]),/^<span class="pv none"/)
+})
+test('sketches are plain layout words: unknown blocks, markup fields and long labels are rejected',async()=>{
+  const [first,...rest]=sample.screens,board=sketch=>({...sample,screens:[{...first,sketch},...rest]})
+  assert.equal(validate(sample).screens.filter(s=>s.sketch).length,7)
+  assert.ok(!(await call('render_ux_map',{board:board({blocks:[{kind:'heading',label:'Workspaces'}],states:{Empty:[{kind:'empty'}]}})})).isError)
+  for(const bad of [{blocks:[]},{blocks:[{kind:'script'}]},{blocks:[{kind:'media',src:'https://example.com/a.png'}]},{blocks:[{kind:'text',html:'<b>x</b>'}]},
+    {frame:'iframe',blocks:[{kind:'text'}]},{blocks:[{kind:'heading',label:'x'.repeat(81)}]},{blocks:Array(11).fill({kind:'text'})},{blocks:[{kind:'cards',count:13}]}])
+    assert.equal((await call('render_ux_map',{board:board(bad)})).isError,true,JSON.stringify(bad).slice(0,60))
+  const drawn=preview({...first,sketch:{blocks:[{kind:'heading',label:'<img src=x onerror=1>'}]}},'Default')
+  assert.doesNotMatch(drawn,/<img/);assert.match(drawn,/&lt;img/)
+  assert.match(preview(first,'Name taken',true),/class="pv gap"/)
 })
 test('read-only tools and no remote file access',async()=>{
   assert.equal(tools.length,5)
